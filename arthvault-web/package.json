@@ -1,0 +1,74 @@
+{
+  "name": "arthvault-web",
+  "version": "2.2.0",
+  "private": true,
+  "dependencies": {
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@material-ui/core": "^4.12.3",
+    "@material-ui/lab": "^4.0.0-alpha.60",
+    "@mui/icons-material": "^5.11.0",
+    "@mui/material": "^5.11.5",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@tanstack/react-query": "^4.36.1",
+    "@testing-library/jest-dom": "^5.14.1",
+    "@testing-library/react": "^11.2.7",
+    "@testing-library/user-event": "^12.8.3",
+    "axios": "^0.21.4",
+    "cookie-parser": "^1.4.5",
+    "cors": "^2.8.5",
+    "d3-format": "^2.0.0",
+    "d3-scale": "^3.3.0",
+    "d3-time": "^2.1.1",
+    "d3-time-format": "^3.0.0",
+    "dotenv": "^8.6.0",
+    "express": "^4.17.1",
+    "jquery": "^3.6.0",
+    "jsonwebtoken": "^8.5.1",
+    "moment": "^2.29.1",
+    "mysql": "^2.18.1",
+    "node-irr": "^2.0.5",
+    "prop-types": "^15.7.2",
+    "react": "^18.2.0",
+    "react-bootstrap": "^1.6.4",
+    "react-confirm-alert": "^2.7.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.16.0",
+    "react-scripts": "4.0.2",
+    "react-stockcharts": "^0.7.8",
+    "recharts": "^2.1.4",
+    "web-vitals": "^1.1.2",
+    "ws": "^7.5.5",
+    "xlsx": "^0.17.4"
+  },
+  "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@tanstack/eslint-plugin-query": "^5.10.0",
+    "gh-pages": "^3.2.3"
+  }
+}

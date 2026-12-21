@@ -1,0 +1,22 @@
+/* [missing line] */
+.custom-checkbox
+{
+    background-color: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    box-sizing: border-box;
+    transition: background-color .35s ease;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.custom-checkbox.disabled
+{
+    background-color: var(--page-bg);
+    border: 1px solid var(--border-strong);
+    /* box-shadow: 0 0 2px rgba(0, 0, 0, 0.15); */
+    cursor: auto;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-labelledby="title">
+  <title id="title">Arthvault</title>
+  <!-- Monogram: emerald vault tile, white "A", gold dot. Source for logo.png. -->
+  <rect x="12.00" y="12.00" width="96.00" height="96.00" rx="21.12" fill="#0B3D2E"/>
+  <polygon points="30.42,87.84 60.00,16.85 89.58,87.84 77.62,87.84 60.00,45.55 42.38,87.84" fill="#FFFFFF"/>
+  <circle cx="60.00" cy="73.44" r="5.76" fill="#C9A227"/>
+  <text x="128" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Avenir Next', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="50" letter-spacing="-0.5" fill="#0B3D2E"><tspan font-weight="600">Arth</tspan><tspan font-weight="400" fill="#145A43">vault</tspan></text>
+</svg>

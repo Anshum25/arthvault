@@ -1,0 +1,164 @@
+# Arthvault database (inferred schema)
+
+No original DDL or database dump was recovered with this codebase. Both SQL
+files here were **reconstructed from the SQL the backend issues** (`api/`,
+`exports/`, `connection/`). Treat them as a best-effort starting point, not
+as the production schema.
+
+| File | Contents |
+|------|----------|
+| `schema.sql` | 74 `CREATE TABLE IF NOT EXISTS` statements. Each has an `-- inferred from:` comment listing the source files. |
+| `seed.sql` | Reference rows whose key values appear literally in the code: 3 roles and 3 broker rows. Uses `INSERT IGNORE` and has an evidence comment per row. |
+
+## How to load
+
+Requirements: MariaDB >= 10.3 or MySQL >= 8.0.23. Three tables use
+`INVISIBLE` columns (see below).
+
+```bash
+# create an empty database (name must match DB_NAME in .env)
+mariadb -u <user> -p -e "CREATE DATABASE IF NOT EXISTS <db_name> CHARACTER SET utf8mb4;"
+
+mariadb -u <user> -p <db_name> < database/schema.sql
+mariadb -u <user> -p <db_name> < database/seed.sql
+```
+
+For the bundled local server (`.localdb/`):
+
+```bash
+mariadb --socket=$PWD/.localdb/mysql.sock -uroot <db_name> < database/schema.sql
+mariadb --socket=$PWD/.localdb/mysql.sock -uroot <db_name> < database/seed.sql
+```
+
+Both files are idempotent: tables are `IF NOT EXISTS` and seeds are
+`INSERT IGNORE`, so you can re-run them. They never drop or alter existing
+tables. If a table already exists with a different shape, it is left unchanged.
+
+The app connects using `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` and
+`DB_NAME` from `.env` (see `connection/index.js`).
+
+## How the schema was inferred
+
+- **Tables and columns**: the union of every column the code reads or writes
+  (`SELECT`, `INSERT` column lists, `UPDATE ... SET`, `WHERE`, `JOIN`, JS
+  property reads on result rows). When the code disagreed on a type, the
+  widest compatible type was used.
+- **Nullability**: every non-key column is NULLable, because many INSERTs
+  omit columns.
+- **Keys**: a key is declared only where the code depends on it:
+  `ON DUPLICATE KEY UPDATE`, `REPLACE INTO`, ids left out of INSERTs and read
+  back afterwards (AUTO_INCREMENT), upserts, delete-then-insert, or
+  insert-if-absent checks. Weaker hints (code that takes `result[0]`) get a
+  plain `INDEX`, not a `UNIQUE` key.
+- **Surrogate ids**: tables with no evidenced primary key get
+  `id BIGINT AUTO_INCREMENT PRIMARY KEY`.
+- **Positional INSERTs**: some code inserts with no column list
+  (`INSERT INTO t VALUES (...)`). Those tables keep exactly the column count
+  and order the code expects:
+  - `family_portfolios`
+  - `frontend_app_pin`
+  - `frontend_user_tasks`
+  - `frontend_cash_managed`, `smallCase_orders` and `frontend_user_indices`:
+    their surrogate `id` is `INVISIBLE`, so it is skipped by `SELECT *` and by
+    positional INSERTs.
+  - `NSE_500_stockList` has exactly 5 columns, because
+    `AdminManagement/services/GetStock.js` UNIONs a 5-column SELECT with
+    `SELECT * FROM NSE_500_stockList`.
+- **Names**: table and column names keep the exact case used in the code.
+  This matters on Linux, where `lower_case_table_names=0`. The legacy
+  `swiftfolios_` table prefix is kept because the code queries those names;
+  renaming the tables would need a matching code change.
+
+The schema was test-loaded into a scratch database (`arthvault_schema_test`)
+on MariaDB 12.2. The statement shapes the code uses were then replayed
+against it: the positional inserts, `ON DUPLICATE KEY`, `REPLACE INTO`, the
+GetStock UNION, and order_book inserts with empty strings.
+
+## Known gaps
+
+**Lost code means unknown columns.** Several writers and readers were not
+recovered, so these tables are certainly incomplete:
+- `tickets`: only `ticket_id` and `status` are known. The ticket JSON hints at
+  `account_code`, `subject`, `description`, `filesUploaded`, `fileUrls` and
+  `createdAt`.
+- `mf_orderbooksip`: the SIP writer and readers are lost.
+- `mf_master_benchmark_list`: only `SELECT *` survives, so it has an `id`
+  column only.
+- `bonds_orderbook`: only an UPDATE survives.
+- `research_section`, `broker_contact`, `smallCase_daily_valuation`.
+
+**Request-body columns.** `AdminManagement/services/UpdateUserData.js` builds
+`UPDATE user_accounts SET ...` from whatever keys the request body sends.
+Add any extra `user_accounts` columns the admin UI posts.
+
+**Column names guessed from JS variables.** These positional inserts give
+values but no column names:
+- `smallCase_orders.purchase_date`
+- `frontend_user_tasks` columns 2-5. Column 2 is named `account_code`.
+
+**Conflicting writers on `frontend_user_indices`.**
+- `Common/index.js` writes rows keyed by `account_code`.
+- `Backoffice/controller/OnboardClient.js` writes rows keyed by `pan`.
+
+The schema has both columns (`pan` is INVISIBLE) so both statements work.
+However, rows written by one path are not visible to the other path's reads.
+
+**order_book types.**
+- The price and charge columns (`Net`, `Brokerage`, `trxnPrice`, ...) are
+  `VARCHAR(32)`, because the code inserts `''` into them. Arithmetic in SQL
+  relies on implicit casts or `CAST(... AS DECIMAL)`.
+- `Date` is `DATETIME`. `Backoffice/controller/AvailableStock.js` compares
+  `Date='YYYY-MM-DD'`, which only matches rows stored at midnight.
+- `order_type` exists only because `ModifyOrder.UpdateMarketOrder` writes it.
+  This is probably a typo for `orderType`.
+
+**Keys that may be too loose or too strict.**
+- These are plain indexes, because the extractors disagreed or the evidence
+  was weak: `customer_kyc`, `broker_config`, `frontend_token`,
+  `turnover_tax_rates`, `order_config.api_order_id`.
+- These UNIQUE keys come from app-level dedupe logic:
+  - `swiftfolios_vertical_activation (account_code, vertical)`
+  - `swiftfolios_customer_accounts.customer_id`
+  - `frontend_mf_watchlist`
+  - `customer_scheme_portfolios.scheme_customer`
+  - `report_history (report_id, report_date)`
+  - `smallCase_portfolios_details (account_code, pName)`
+- `report_schedule.report_id` is `VARCHAR`. The insert in
+  `ReportsManagement/CreateReportSchedule.js` is lost; if it relied on
+  AUTO_INCREMENT, that insert will fail.
+
+**Yearly NAV tables.** `MFManagement/services/navFetcher.js` reads
+`mf_master_nav_<year>`: wide tables with one `DD-MM-YYYY` column per date. No
+code calls it and nothing creates these tables, so only a commented template
+is included in `schema.sql`.
+
+**Market and reference data is not seeded.** An external feed must load these
+tables:
+- NSE/BSE bhav copies and the security masters
+- index OHLC tables (`IndexData_NSE_BSE*`)
+- `mf_master_*` products, NAVs and categories
+- `mf_master_static_*` dropdown lists
+- the holiday list
+- `turnover_tax_rates`: brokerage-charge calculation fails without it
+- `etf_stocks`
+- `fundamental_data_screener_market`
+
+**Seed values that are not in the code.**
+- `role_access` lists are seeded as `''`. Real permissions are unknown.
+- The `SUPERADMIN` role is looked up by `role_title` (`SendEmailOTP`,
+  `UserInfo`), but its `role_code` is not in the code. It is not seeded, so
+  super-admin email login fails until you add that row.
+- Internal staff roles (codes containing `T`/`O`/`M`) are unknown.
+- Broker contact details are unknown.
+
+**SQL mode.**
+- `Portfolios/controller/GetPortfolio.js` mixes aggregated and non-aggregated
+  columns, so it fails under `ONLY_FULL_GROUP_BY`. MySQL 8 enables that mode
+  by default; MariaDB does not.
+- Several inserts pass JS values such as `'undefined'` or `''` into DECIMAL
+  or DATE columns, which `STRICT_TRANS_TABLES` rejects. If such inserts fail,
+  either fix them in the code or relax `sql_mode`.
+
+**Code bugs found while inferring the schema (not fixed here).**
+`ClientManagement/index.js` calls `AddKYCCustomer` with 2 arguments instead of
+3, so `customer_kyc.pan` is inserted as `undefined`.

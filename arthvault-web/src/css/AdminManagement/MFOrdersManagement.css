@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Arthvault - admin orders dashboards (MF / Bonds orders, broker dashboard)
+   Components: components/AdminManagement/OrdersManagement/*,
+               components/AdminManagement/AdminDashboard/*
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- page shell */
+.swift-content-wrapper.swift-account-main {
+  height: 100%;
+  justify-content: flex-start;
+  row-gap: 12px;
+}
+
+.swift-content-wrapper.swift-account-main .swift-submenu {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  min-height: 0;
+  max-height: none;
+  padding: 0 var(--space-0);
+  border-bottom: 1px solid var(--border);
+}
+
+.swift-content-wrapper.swift-account-main .swift-submenu a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.swift-content-wrapper.swift-account-main .swift-submenu p {
+  padding: var(--space-1) 0 10px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted);
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.swift-content-wrapper.swift-account-main .swift-submenu p:hover {
+  color: var(--text);
+}
+
+.swift-content-wrapper.swift-account-main .swift-submenu p.active {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+.swift-account-main .strategy-content {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- search suggestion lists */
+.swift-account-main .search__loader {
+  flex-direction: column;
+  row-gap: var(--space-1);
+}
+
+.swift-account-main .search__loader p {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- super users list */
+.users-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  padding: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.users-list > p {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.users-list table {
+  width: 100%;
+}
+
+.users-list th {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+  background-color: var(--surface-alt);
+}
+
+/* ---------------------------------------------------------------- row action menu */
+.more-menu-options {
+  position: absolute;
+  z-index: 50;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-0);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.more-menu-options > div {
+  padding: var(--space-1) 12px;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.more-menu-options > div:hover {
+  background-color: var(--primary-50);
+  color: var(--primary);
+}

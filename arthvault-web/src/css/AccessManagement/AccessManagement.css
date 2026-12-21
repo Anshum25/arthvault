@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Arthvault - access pages (login, OTP, signup, reset, success, logout)
+   Components: components/AccessManagement/*
+   Layout: centred card on a calm emerald-tinted page.
+   ========================================================================== */
+
+.user-login {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-2);
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-50) 0, transparent 38%),
+    radial-gradient(circle at 0% 100%, var(--primary-50) 0, transparent 45%),
+    var(--page-bg);
+}
+
+.user-login .user-login-popup-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------------------------------------------------------------- loader */
+.user-login .popup-loader {
+  flex-direction: column;
+  row-gap: var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.user-login .popup-loader p {
+  font-size: var(--font-size-md);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- header (AccessHeader) */
+.user-login .login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--space-1);
+}
+
+.user-login .login-header img {
+  height: 40px;
+  width: auto;
+}
+
+/* AccessHeader renders a legacy text wordmark next to the logo image;
+   the logo already carries the name, so the duplicate text is hidden. */
+.user-login .login-header h2 {
+  display: none;
+}
+
+.user-login .login-header span {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------- content */
+.user-login .login-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: var(--space-3);
+}
+
+.user-login .login-body {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+}
+
+.user-login .login-notes {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-1);
+  padding: 12px var(--space-2);
+  background-color: var(--primary-50);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.user-login .login-note {
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.user-login .login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--space-2);
+}
+
+.user-login .footer-line {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-0);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.user-login .footer-line a {
+  font-weight: 600;
+  color: var(--primary-light);
+}
+
+/* ---------------------------------------------------------------- OTP */
+.user-login .resend-otp-button {
+  align-self: flex-start;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--primary-light);
+  cursor: pointer;
+}
+
+.user-login .resend-otp-button:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.user-login .resend-message {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- account picker (AccountRow) */
+.login-account-row {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.login-account-row + .login-account-row {
+  margin-top: var(--space-1);
+}
+
+.login-account-row:hover {
+  border-color: var(--primary-100);
+  background-color: var(--primary-50);
+}
+
+.login-account-row .account-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-account-row .account-profile {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.login-account-row .account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.login-account-row .account-name {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.login-account-row .account-role {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- logout */
+.logout-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: var(--space-1);
+  background-color: var(--page-bg);
+  text-align: center;
+}
+
+.logout-wrapper p {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.logout-wrapper span {
+  font-size: var(--font-size-base);
+  color: var(--muted);
+}
+
+@media only screen and (max-width: 480px) {
+  .user-login .user-login-popup-wrapper {
+    padding: var(--space-3) var(--space-2);
+  }
+}

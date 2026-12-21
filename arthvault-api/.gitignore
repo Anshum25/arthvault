@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.localdb/
+logs/
+
+# Instrument master cache (public data) for the private SmartAPI integration
+.cache/

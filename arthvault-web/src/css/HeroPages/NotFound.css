@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Arthvault - 404 page (components/AccountComponents/NotFound.js)
+   ========================================================================== */
+
+.app__notfound {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background:
+    radial-gradient(circle at 85% 10%, var(--accent-50) 0, transparent 40%),
+    var(--page-bg);
+}
+
+.app__notfound .notfound__content {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.app__notfound .notfound__content > a {
+  text-decoration: none;
+}
+
+/* The brand mark is shown as the Arthvault logo image; the legacy text
+   inside the element is visually hidden. */
+.app__notfound .brand {
+  width: 200px;
+  height: 60px;
+  margin-bottom: var(--space-2);
+  font-size: 0;
+  color: transparent;
+  background: url("../../assets/images/logo.png") no-repeat center / contain;
+}
+
+.app__notfound .brand i {
+  display: none;
+}
+
+.app__notfound .notfound__heading {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+
+.app__notfound .notfound__title p {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.app__notfound .notfound__content > p {
+  font-size: var(--font-size-base);
+  color: var(--muted);
+}
+
+.app__notfound .notfound__buttons {
+  display: flex;
+  justify-content: center;
+  column-gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.app__notfound .notfound__buttons button {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+}
+
+.app__notfound .notfound__buttons button:hover {
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.app__notfound .notfound__buttons button a {
+  color: inherit;
+  text-decoration: none;
+}

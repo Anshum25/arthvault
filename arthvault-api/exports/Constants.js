@@ -1,0 +1,1 @@
+exports.BROKERAGE_PERCENTAGE = 70 * 0.95;

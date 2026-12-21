@@ -1,0 +1,705 @@
+:root {
+  --mf-main-purple: var(--primary);
+  --mf-main-brand: var(--primary);
+  --mf-new-blues: var(--primary-light);
+  --mf-main-green: var(--success);
+  --mf-main-red: var(--danger);
+  --mf-light-grey: var(--border-strong);
+  --mf-very-light-grey: var(--border);
+  --mf-very-very-light-grey: var(--surface-alt);
+  --mf-white: #FFFFFF;
+  --mf-font-primary: var(--text);
+  --mf-black: var(--text);
+  --mf-font-secondary: var(--muted);
+  --mf-font-tertiary: var(--border);
+  --mf-font-weight-bold: 700;
+  --mf-font-weight-normal: 500;
+  --mf-font-weight-semi-bold: 600;
+  --mf-font-weight-light: 400;
+  --mf-box-shadow: 0px 0px 5px var(--border);
+  --mf-button-box-shadow: 1px 3px 5px var(--border-strong);
+  --mf-light-box-shadow: 0px 0px 2px var(--border);
+  --mf-border-lightest: 1px solid var(--border);
+  --mf-border-medium-light: 1px solid var(--border-strong);
+  --mf-border-dark: 1px solid var(--text);
+  --mf-border-tertiary: 1px solid var(--border);
+  --mf-table-border: 1px solid var(--border)
+}
+
+
+.ucc-registration-container {
+  width: 100%;
+  height: 100%;
+  background: var(--mf-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.ucc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px;
+}
+
+.ucc-title h2 {
+  color: var(--mf-black);
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-bold);
+  letter-spacing: -1px;
+}
+
+.ucc-form-container {
+  width: 100%;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.ucc-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.ucc-section-header h3 {
+  color: var(--mf-black);
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-bold);
+  letter-spacing: -1px;
+}
+
+.ucc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.ucc-form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  margin: 10px;
+
+}
+
+.ucc-form-group label {
+  font-weight: var(--mf-font-weight-bold);
+  color: var(--mf-black);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ucc-form-group input,
+.ucc-form-group select {
+  width: 100%;
+  font-size: 12px;
+  color: var(--mf-black);
+  display: flex;
+  align-items: center;
+  border: var(--mf-table-border);
+  background-color: var(--mf-white);
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 3px;
+}
+
+.ucc-form-group input::placeholder {
+  color: var(--mf-black);
+}
+
+.ucc-form-group select {
+  cursor: pointer;
+}
+
+.bank-accounts-table {
+  padding: 10px;
+  background: var(--mf-white);
+}
+
+.bank-accounts-table table {
+  width: 100%;
+  margin: 10px;
+  border: var(--mf-table-border);
+}
+
+.bank-accounts-table th {
+  background: var(--mf-white);
+  color: var(--mf-black);
+  padding: 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-bold);
+  letter-spacing: -1px;
+  border-bottom: var(--mf-table-border);
+}
+
+.bank-accounts-table td {
+  padding: 10px;
+  border-bottom: var(--mf-table-border);
+}
+
+.bank-accounts-table input,
+.bank-accounts-table select {
+  width: 100%;
+  font-size: 12px;
+  color: var(--mf-black);
+  border: var(--mf-table-border);
+  background-color: var(--mf-white);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.ifsc-note {
+  font-size: 12px;
+  margin: 10px;
+  font-weight: var(--mf-font-weight-bold);
+  letter-spacing: -1px;
+  padding: 10px;
+  border-radius: 10px;
+  border: var(--mf-table-border);
+}
+
+.ifsc-note p {
+  font-size: 12px;
+  color: var(--mf-font-secondary);
+}
+
+.radio-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-normal);
+  color: var(--mf-black);
+  cursor: pointer;
+  margin: 10px;
+}
+
+.form-actions {
+  padding: 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ucc-navigation {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin: 10px;
+}
+
+/* Error state styles */
+.ucc-form-group.error input,
+.ucc-form-group.error select {
+  border-color: var(--mf-table-border);
+}
+
+.ucc-form-group.error label {
+  color: var(--mf-table-border);
+}
+
+.ucc-form-group label.error {
+  color: var(--mf-table-border);
+}
+
+.error-text {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--mf-black);
+}
+
+.info-message {
+  background: var(--mf-very-very-light-grey);
+  border: var(--mf-table-border);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 20px;
+  text-align: center;
+}
+
+.info-message p {
+  font-size: 12px;
+  color: var(--mf-black);
+  font-weight: var(--mf-font-weight-semi-bold);
+}
+
+/* Collapsible Section Styles */
+.ucc-section-header {
+  background: var(--page-bg);
+  color: var(--mf-black);
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.ucc-section-header:hover {
+  background: var(--mf-very-very-light-grey);
+}
+
+.ucc-section-header.active {
+  background: var(--mf-very-very-light-grey);
+}
+
+
+.ucc-section-header.completed {
+  background: var(--mf-light-grey);
+}
+
+.ucc-section-header h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--mf-black);
+}
+
+.collapse-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+}
+
+.section-actions {
+  padding: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Custom scrollbar for the container */
+.ucc-form-container {
+  min-height: 80vh;
+  max-height: none;
+  margin-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 50px;
+}
+
+.ucc-form-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ucc-form-container::-webkit-scrollbar-track {
+  background: var(--mf-very-light-grey);
+  border-radius: 15px;
+}
+
+.ucc-form-container::-webkit-scrollbar-thumb {
+  background: var(--mf-light-grey);
+  border-radius: 15px;
+}
+
+.ucc-form-group .custom-select .custom-select-container {
+  width: 100%;
+  max-height: 250px;
+  overflow-y: auto;
+  border: var(--mf-table-border);
+  border-radius: 5px;
+  background-color: var(--mf-white);
+  z-index: 9999;
+}
+
+/* Nominee Sections Styling */
+.nominees-sections-container {
+  width: 100%;
+  margin: 10px;
+}
+
+.nominee-detail-section {
+  background: var(--mf-white);
+  border: var(--mf-table-border);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  padding: 10px;
+}
+
+.nominee-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: var(--mf-table-border);
+}
+
+.nominee-section-header h4 {
+  color: var(--mf-black);
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-bold);
+  padding: 10px;
+  letter-spacing: -1px;
+}
+
+.remove-nominee-btn {
+  color: var(--mf-black);
+  background: var(--mf-very-light-grey);
+  border: none;
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-semi-bold);
+  cursor: pointer;
+}
+.nominee-value{
+  font-size: 12px;
+  color: var(--mf-black);
+  font-weight: 600;
+}
+.add-nominee-container {
+  display: flex;
+}
+
+/* Bank Account Error and Button Styling */
+.bank-errors-container {
+  margin: 10px;
+
+}
+.remove-bank-btn{
+  color: var(--mf-black);
+  background: var(--mf-white);
+  border: none;
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-semi-bold);
+  cursor: pointer;
+
+}
+.add-bank-account-container {
+  display: flex;
+  justify-content: flex-start;
+  margin: 10px;
+  padding-top: 10px;
+  border-top: var(--mf-table-border);
+}
+
+.nominee-card {
+  border: var(--mf-table-border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background-color:var(--mf-very-light-grey);
+}
+
+.nominee-card-header h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mf-black);
+}
+
+.nominee-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-nominee-btn {
+  color: var(--mf-black);
+  border: none;
+  background: var(--mf-very-light-grey);
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+
+/* KYC Status Display Styles */
+.kyc-status-display {
+  margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex
+;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+}
+
+.kyc-status-display h3 {
+  margin: 10px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.kyc-status-display p {
+  display: flex;
+  justify-content: center;
+}
+.nominee-card-content {
+  padding: 10px;
+}
+.nominee-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nominee-info-row:last-child {
+  border-bottom: none;
+}
+
+.nominee-label {
+  font-weight: 600;
+  color: var(--mf-black);
+  font-size: 12px;
+}
+
+.nominee-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid var(--border);
+  background-color: var(--mf-white);
+  margin-top: 20px;
+}
+.bank_checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.activation-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  width: 100%;
+
+  z-index: 1000;
+}
+
+.activation-loader p {
+  font-size: 14px;
+  color:var(--mf-black);
+  text-align: center;
+}
+
+/* Date input styling to position calendar icon on the right */
+.ucc-form-group input[type="date"] {
+  position: relative;
+  direction: rtl;
+  text-align: left;
+}
+
+.ucc-form-group input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+}
+
+/* For Firefox */
+.ucc-form-group input[type="date"]::-moz-calendar-picker-indicator {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+}
+
+/* Nominees Table Styling */
+.nominees-table {
+  margin: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: var(--mf-table-border);
+}
+
+.nominees-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--mf-white);
+}
+
+.nominees-table th {
+  background-color: var(--mf-very-light-grey);
+  color: var(--mf-black);
+  padding: 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: var(--mf-font-weight-bold);
+  letter-spacing: -1px;
+  border-bottom: var(--mf-table-border);
+}
+
+.nominees-table td {
+  padding: 12px;
+  border-bottom: var(--mf-table-border);
+  font-size: 12px;
+  color: var(--mf-black);
+  vertical-align: middle;
+}
+
+.nominees-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nominee-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nominee-actions .edit-nominee-btn,
+.nominee-actions .remove-nominee-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.edit-nominee-btn {
+  background-color: var(--mf-white);
+  color: var(--mf-black);
+  margin-right: 20px;
+}
+.remove-nominee-btn {
+  background-color: var(--mf-white);
+  color: var(--mf-black);
+}
+
+.nominee-actions .remove-nominee-btn {
+  background-color: var(--mf-white);
+  color: var(--mf-black);
+}
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media(max-width: 768px) {
+  .ucc-form-container {
+    margin-left: 0px;
+
+  }
+  .bank-accounts-table table {
+    display: block;
+    width: 100%;
+  }
+
+  .bank-accounts-table thead {
+    display: none; /* hide headers on mobile */
+  }
+
+  .bank-accounts-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .bank-accounts-table tbody tr {
+    display: block;
+    border: var(--mf-table-border);
+    border-radius: 8px;
+    background: var(--mf-white);
+    font-size: 12px;
+    margin: 10px;
+  }
+
+  .bank-accounts-table td {
+        display: flex;
+        align-items: flex-start;
+        padding: 8px 6px;
+        border-bottom: none;
+        flex-direction: column; /* Stack label, input, error vertically */
+        gap: 6px;
+  }
+
+  /* Add label before each cell using nth-child mapping to match table headers */
+  .bank-accounts-table tbody tr td:nth-child(1)::before { content: "Account Type"; font-weight:600; color:var(--mf-black); margin-right:8px; }
+  .bank-accounts-table tbody tr td:nth-child(2)::before { content: "NEFT/IFSC"; font-weight:600; color:var(--mf-black); margin-right:8px; }
+  .bank-accounts-table tbody tr td:nth-child(3)::before { content: "MICR No"; font-weight:600; color:var(--mf-black); margin-right:8px; }
+  .bank-accounts-table tbody tr td:nth-child(4)::before { content: "Bank Name"; font-weight:600; color:var(--mf-black); margin-right:8px; }
+  .bank-accounts-table tbody tr td:nth-child(5)::before { content: "Account No"; font-weight:600; color:var(--mf-black); margin-right:8px; }
+
+  /* Make inputs stretch and align nicely inside card rows */
+  .bank-accounts-table td input,
+  .bank-accounts-table td select,
+  .bank-accounts-table td .custom-select-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Ensure the pseudo-label appears above the input */
+  .bank-accounts-table tbody tr td::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Error should sit directly under the input */
+  .bank-accounts-table td .error-text {
+    margin-top: 2px;
+    width: 100%;
+    order: 3;
+  }
+  .remove-bank-btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .nominee-form-actions {
+    display: flex;
+    grid-gap: 10px;
+    border-top: 1px solid var(--border);
+    background-color: var(--mf-white);
+    margin-top: 20px;
+    padding: 10px;
+  }
+
+ .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: block;
+  }
+
+  .nominee-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 16px;
+    margin-right: 10px;
+  }
+
+  .nominee-card-header {
+    font-size: 12px;
+    color: var(--mf-black);
+  }
+
+  .nominee-card-body p {
+    font-size: 12px;
+    margin: 4px 0;
+    color: var(--mf-black);
+  }
+
+  .nominee-card-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+  .ucc-form-group {
+    width: 90%;
+  }
+
+}

@@ -1,0 +1,364 @@
+/* ==========================================================================
+   Arthvault - global design tokens and base styles
+   Brand: deep emerald (trust), gold accent (wealth), calm neutral greys.
+   Base element rules are wrapped in :where() so they carry zero specificity:
+   component CSS and MUI class styles always win over them.
+   ========================================================================== */
+
+:root {
+  /* ---- palette ---- */
+  --primary: #0B3D2E;
+  --primary-light: #145A43;
+  --primary-50: #E8F1EE;
+  --primary-100: #D2E4DD;
+  --accent: #C9A227;
+  --accent-50: #FAF4E1;
+  --text: #1F2A27;
+  --muted: #5C6B66;
+  --border: #E3E8E6;
+  --border-strong: #CBD3D0;
+  --page-bg: #F4F7F6;
+  --surface: #FFFFFF;
+  --surface-alt: #FAFCFB;
+  --success: #1E8E5A;
+  --success-50: #E6F4EC;
+  --danger: #C0392B;
+  --danger-50: #FBEAE8;
+  --warning: #D68910;
+  --warning-50: #FBF1E3;
+  --info: #145A43;
+  --info-50: #E8F1EE;
+
+  /* ---- spacing (8px scale) ---- */
+  --space-0: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* ---- radius / elevation ---- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(11, 61, 46, 0.06);
+  --shadow-md: 0 4px 16px rgba(11, 61, 46, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 61, 46, 0.14);
+  --focus-ring: 0 0 0 3px rgba(20, 90, 67, 0.18);
+
+  /* ---- typography ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+
+  --transition: 160ms ease;
+
+  /* ---- legacy aliases (names used by older stylesheets / components) ---- */
+  --font-primary: var(--text);
+  --font-secondary: var(--muted);
+  --white: #FFFFFF;
+  --main-brand: var(--primary);
+  --mf-main-purple: var(--primary);
+  --mf-main-brand: var(--primary);
+  --mf-new-blues: var(--primary-light);
+  --mf-main-green: var(--success);
+  --mf-main-red: var(--danger);
+  --mf-light-grey: var(--border-strong);
+  --mf-very-light-grey: var(--border);
+  --mf-very-very-light-grey: var(--surface-alt);
+  --mf-white: #FFFFFF;
+  --mf-font-primary: var(--text);
+  --mf-black: var(--text);
+  --mf-font-secondary: var(--muted);
+  --mf-font-tertiary: var(--border);
+  --mf-font-weight-bold: 700;
+  --mf-font-weight-normal: 500;
+  --mf-font-weight-semi-bold: 600;
+  --mf-font-weight-light: 400;
+  --mf-box-shadow: var(--shadow-sm);
+  --mf-button-box-shadow: var(--shadow-md);
+  --mf-light-box-shadow: var(--shadow-sm);
+  --mf-border-lightest: 1px solid var(--border);
+  --mf-border-medium-light: 1px solid var(--border-strong);
+  --mf-border-dark: 1px solid var(--text);
+  --mf-border-tertiary: 1px solid var(--border);
+  --mf-table-border: 1px solid var(--border);
+
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: normal;
+  color: var(--text);
+  background-color: var(--page-bg);
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(html, body, #root) {
+  height: 100%;
+}
+
+:where(body) {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.45;
+  color: var(--text);
+  background-color: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:where(.app) {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text);
+}
+
+:where(p, h1, h2, h3, h4, h5, h6, figure, blockquote) {
+  margin: 0;
+}
+
+:where(img, svg, video, canvas) {
+  max-width: 100%;
+}
+
+:where(img) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------- typography */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+:where(h1) { font-size: 28px; }
+:where(h2) { font-size: var(--font-size-2xl); }
+:where(h3) { font-size: var(--font-size-xl); }
+:where(h4) { font-size: var(--font-size-lg); }
+:where(h5) { font-size: var(--font-size-base); }
+:where(h6) { font-size: var(--font-size-md); }
+
+:where(small) {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+:where(strong, b) {
+  font-weight: 700;
+}
+
+:where(code, pre, kbd) {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+::selection {
+  background: var(--accent-50);
+  color: var(--primary);
+}
+
+/* ---------------------------------------------------------------- links */
+:where(a) {
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+:where(a:hover) {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(a:focus-visible) {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- buttons */
+:where(button) {
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    box-shadow var(--transition), color var(--transition);
+}
+
+:where(button:hover) {
+  background-color: var(--primary-50);
+  border-color: var(--primary-100);
+}
+
+:where(button[type="submit"]) {
+  color: var(--surface);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+:where(button[type="submit"]:hover) {
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+:where(button:focus-visible) {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+:where(button:disabled, button[disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where(button a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- form controls */
+:where(input, select, textarea) {
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  color: var(--text);
+}
+
+:where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+    select,
+    textarea
+  ) {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) 12px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+:where(input, select, textarea):focus {
+  border-color: var(--primary-light);
+  box-shadow: var(--focus-ring);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+:where(input:disabled, select:disabled, textarea:disabled, input[readonly]) {
+  background-color: var(--page-bg);
+  color: var(--muted);
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--primary);
+}
+
+:where(label) {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- tables */
+:where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(thead td, thead th, th) {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+:where(td, th) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+:where(tbody tr) {
+  transition: background-color var(--transition);
+}
+
+:where(tbody tr:hover) {
+  background-color: var(--surface-alt);
+}
+
+/* ---------------------------------------------------------------- scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ---------------------------------------------------------------- utilities */
+.text-muted { color: var(--muted); }
+.text-primary { color: var(--primary); }
+.text-accent { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Arthvault - broker console (trades upload, funds requests)
+   Components: components/BrokerManagement/**
+   ========================================================================== */
+
+.broker-management {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--page-bg);
+}
+
+.broker-management table {
+  background-color: var(--surface);
+}
+
+/* Trades table cells (TradesTableItem) */
+.stock-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 260px;
+}
+
+.stock-info .stock-name {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stock-info .stock-fullname {
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.broker-management .positive,
+.broker-management .negative {
+  font-weight: 600;
+}
+
+@media only screen and (max-width: 768px) {
+  .broker-management {
+    padding: 12px;
+  }
+}

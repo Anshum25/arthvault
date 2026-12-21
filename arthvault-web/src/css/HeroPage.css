@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Arthvault - public hero pages (HeroPage.js and HeroComponents/*)
+   ========================================================================== */
+
+.app__hero__page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 90% 0%, var(--accent-50) 0, transparent 35%),
+    linear-gradient(180deg, var(--primary-50) 0, var(--page-bg) 320px);
+  color: var(--text);
+}
+
+.app__hero__page .app__hero__body {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Individual hero sections (About / Trading / Reach us / Help / FAQ). */
+.hero__body__trading,
+.hero__body__reach,
+.hero__body__help,
+.hero__body__FAQ {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+}
+
+.hero__body__trading h1,
+.hero__body__reach h1,
+.hero__body__help h1,
+.hero__body__FAQ h1 {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.hero__body__trading h1::after,
+.hero__body__reach h1::after,
+.hero__body__help h1::after,
+.hero__body__FAQ h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+}
+
+.hero__body__trading p,
+.hero__body__reach p,
+.hero__body__help p,
+.hero__body__FAQ p {
+  max-width: 720px;
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media only screen and (max-width: 768px) {
+  .app__hero__page .app__hero__body {
+    padding: var(--space-2);
+  }
+
+  .hero__body__trading,
+  .hero__body__reach,
+  .hero__body__help,
+  .hero__body__FAQ {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .hero__body__trading h1,
+  .hero__body__reach h1,
+  .hero__body__help h1,
+  .hero__body__FAQ h1 {
+    font-size: 28px;
+  }
+}

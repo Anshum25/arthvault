@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Arthvault - business news / feed styles
+   Loaded globally from App.js. Used by components/Dashboard/DashboardNews.js
+   ("Daybook" news panel) and components/StocksManagement/StockFeed.jsx.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- dashboard news panel */
+.swift-dashboard-news {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  min-height: 0;
+  padding: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.swift-dashboard-news .dashboard-news-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.swift-dashboard-news .news-content,
+.swift-dashboard-news .dashboard-news-google {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-news-loading {
+  flex-direction: column;
+  row-gap: 12px;
+  min-height: 200px;
+  text-align: center;
+}
+
+.dashboard-news-loading p {
+  font-size: var(--font-size-md);
+  color: var(--muted);
+}
+
+/* One headline row */
+.google-feeds-row {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-0);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.google-feeds-row:last-child {
+  border-bottom: none;
+}
+
+.google-feeds-row p:first-child {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.google-feeds-row p:first-child:hover {
+  color: var(--primary-light);
+}
+
+.google-feeds-row p:last-child {
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+}
+
+.google-feeds-row p:last-child span:first-child {
+  font-weight: 600;
+  color: var(--primary-light);
+}
+
+/* Mobile teaser card ("For the professional investor" + Daybook button) */
+.swift-dashboard-news-mobile {
+  display: none;
+}
+
+.swift-dashboard-news-mobile > p {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.swift-dashboard-news-mobile .news-button-row {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.swift-dashboard-news-mobile .news-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.swift-dashboard-news-mobile .news-button p {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------------- stock feed (StockFeed.jsx) */
+.swift-stock-management-feed {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.swift-stock-management-detail-row-2-right-detail {
+  display: flex;
+  flex-direction: column;
+  max-height: 360px;
+  overflow-y: auto;
+  font-size: var(--font-size-md);
+  color: var(--muted);
+}
+
+.swift-stock-management-detail-row-2-right-detail-rows {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-0);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.swift-stock-management-detail-row-2-right-detail-rows:last-child {
+  border-bottom: none;
+}
+
+.swift-stock-management-detail-row-2-right-news {
+  text-decoration: none;
+}
+
+.swift-stock-management-detail-row-2-right-news p {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.swift-stock-management-detail-row-2-right-news:hover p {
+  color: var(--primary-light);
+}
+
+.swift-stock-management-detail-row-2-right-date {
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+}
+
+.swift-stock-management-detail-right-btn {
+  display: flex;
+}
+
+.swift-stock-management-detail-right-btn.right {
+  justify-content: flex-end;
+}
+
+.swift-stock-management-detail-right-btn button {
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--space-0);
+  height: 28px;
+  padding: 0 12px;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-pill);
+}
+
+@media only screen and (max-width: 768px) {
+  .swift-dashboard-news-mobile {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3) var(--space-2);
+    background:
+      radial-gradient(circle at 100% 0%, var(--accent-50) 0, transparent 50%),
+      var(--primary-50);
+    border-radius: var(--radius-lg);
+  }
+
+  .swift-dashboard-news {
+    display: none;
+  }
+
+  .swift-dashboard-news.active {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    border-radius: 0;
+  }
+
+  .swift-stock-management-feed {
+    width: 100%;
+  }
+}

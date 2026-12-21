@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Arthvault - shared "swift-*" UI primitives
+   Inputs, text areas, date fields, buttons, icon buttons, alerts, loaders,
+   value colouring. Loaded globally from App.js.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- inputs */
+.swift-input-box,
+.swift-textarea-box,
+.swift-date-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-0);
+  min-width: 0;
+}
+
+.swift-input-box > p:not(.error-text),
+.swift-textarea-box > p:not(.error-text),
+.swift-date-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.swift-input,
+.swift-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.swift-input {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.swift-textarea {
+  min-height: 96px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.swift-input:hover,
+.swift-textarea:hover {
+  border-color: var(--border-strong);
+}
+
+.swift-input:focus,
+.swift-textarea:focus {
+  border-color: var(--primary-light);
+  box-shadow: var(--focus-ring);
+}
+
+.swift-input::placeholder,
+.swift-textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.swift-input:disabled,
+.swift-input[readonly],
+.swift-textarea:disabled {
+  background-color: var(--page-bg);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.swift-mf-bonds-inputs-div {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- messages */
+.error-text {
+  min-height: 14px;
+  margin-top: 2px;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--danger);
+}
+
+.error-text.hide {
+  display: block;
+  visibility: hidden;
+}
+
+.hide {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.swift-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-1);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color var(--transition), box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.swift-button:hover {
+  background-color: var(--primary-light);
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.swift-button:active {
+  transform: translateY(1px);
+}
+
+.swift-button.disabled,
+.swift-button-icon.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* Round icon button (e.g. "next" arrow in login footers). */
+.swift-button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-1);
+  min-width: 40px;
+  height: 40px;
+  padding: 0 var(--space-1);
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition), box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.swift-button-icon:hover {
+  background-color: var(--primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.swift-button-icon:active {
+  transform: translateY(1px);
+}
+
+.swift-button-icon .button-icon,
+.button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-0);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: inherit;
+}
+
+.swift-button-icon .button-icon svg {
+  color: inherit;
+}
+
+/* Icons are passed in with assorted hard-coded colours; on the filled
+   emerald button force them to the button's text colour for contrast. */
+.swift-button-icon .button-icon svg[stroke]:not([stroke="none"]),
+.swift-button-icon .button-icon svg [stroke]:not([stroke="none"]) {
+  stroke: currentColor;
+}
+
+.swift-button-icon .button-icon svg [fill]:not([fill="none"]) {
+  fill: currentColor;
+}
+
+/* Icon + label variant: <div class="swift-button-icon"><div class="button-icon"/><p>Label</p></div> */
+.swift-button-icon > p {
+  padding-right: var(--space-1);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- checkbox */
+.custom-checkbox.checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.custom-checkbox:hover:not(.disabled) {
+  border-color: var(--primary-light);
+}
+
+/* ---------------------------------------------------------------- tooltip */
+.swift-tooltip .MuiTooltip-tooltip {
+  background-color: var(--text);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.swift-tooltip .MuiTooltip-arrow {
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------------- modal backdrop */
+/* SwiftModal sets its backdrop colour inline; we only soften what is behind it. */
+.swift-modal {
+  backdrop-filter: blur(2px);
+}
+
+/* ---------------------------------------------------------------- alert / toast */
+.custom-alert-box-container {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-3);
+  transform: translateX(-50%);
+  z-index: 2000000000;
+  min-width: 280px;
+  max-width: min(480px, calc(100vw - 32px));
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.custom-alert-box-container .custom-alert-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+  padding: 12px var(--space-2);
+}
+
+.custom-alert-box-container .custom-alert-text {
+  flex: 1;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.custom-alert-box-container .custom-alert-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.custom-alert-box-container .custom-alert-close:hover {
+  background-color: var(--page-bg);
+  color: var(--text);
+}
+
+.custom-alert-box-container .custom-alert-bottom-line {
+  height: 3px;
+  background-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- loaders */
+.search__loader,
+.search-loader,
+.stock__suggestions__loader,
+.popup-loader,
+.table-loader,
+.mf-loading,
+.dashboard-news-loading,
+.report-history-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 80px;
+  padding: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+.loader,
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+.popup-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: inherit;
+}
+
+/* ---------------------------------------------------------------- value colouring */
+.positive,
+.increment,
+.buy,
+.BUY {
+  color: var(--success);
+}
+
+.negative,
+.decrement,
+.sell,
+.SELL {
+  color: var(--danger);
+}
+
+.search__highlight,
+.search-highlight {
+  font-weight: 700;
+  color: var(--primary);
+  background-color: var(--accent-50);
+  border-radius: 2px;
+}

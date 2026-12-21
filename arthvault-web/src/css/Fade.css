@@ -1,0 +1,22 @@
+.fadeIn {
+  opacity: 1;
+  transition: opacity 0.6s ease-in;
+}
+
+.fadeOut {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.app__login__screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 300px;
+}
+
+.app__login__process {
+  text-align: center;
+}
+

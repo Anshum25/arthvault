@@ -1,0 +1,749 @@
+/* ==========================================================================
+   Arthvault - mutual funds (portfolio, watchlist/filter, account, SIP,
+   transactions, buy/sell popups, UTR submission)
+   Imported by: components/FundPortFolioManagement/MFSip.js,
+                components/TransactionManagement/MFTransctions.js
+   Classes used by: components/MFManagement/*, MFWatchlistManagement/*,
+                    components/FundPortFolioManagement/*
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- page shell */
+.swift-mf-management .strategy-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mf-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mf-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  padding: var(--space-2);
+  overflow: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.mf-container.short {
+  max-height: calc(100% - 56px);
+}
+
+.mf-loading {
+  flex-direction: column;
+  row-gap: var(--space-1);
+  min-height: 200px;
+}
+
+/* Empty state: icon + title + hint */
+.mf-empty,
+.order-container-empty {
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 12px;
+  text-align: center;
+}
+
+.mf-empty p,
+.order-container-empty p {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mf-empty span,
+.order-container-empty span {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.details-txt {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- tables */
+.mf-portfilo-container,
+.mf-filter-container table,
+.table-container {
+  width: 100%;
+}
+
+.mf-portfilo-container {
+  overflow: auto;
+}
+
+.mf-container table thead td {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+  background-color: var(--surface-alt);
+  white-space: nowrap;
+}
+
+.mf-container table td {
+  font-size: var(--font-size-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.mf-container .scheme-name,
+.mf-container .body-scheme-name {
+  min-width: 240px;
+  max-width: 360px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mf-container .isin,
+.mf-container .category,
+.mf-container .body-category {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mf-container .inv-value,
+.mf-container .profit-loss {
+  white-space: nowrap;
+}
+
+.mf-container tr.total-row td {
+  font-weight: 700;
+  background-color: var(--primary-50);
+  border-top: 1px solid var(--primary-100);
+}
+
+.mf-container .total-col {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Row hover actions (Buy / Sell / SIP buttons appear on hover) */
+.mf-container .hover-td {
+  width: 1%;
+}
+
+.yes_hover {
+  position: relative;
+}
+
+.yes_hover .hover-container {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: 6px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.yes_hover:hover .hover-container {
+  opacity: 1;
+}
+
+.hover-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--primary-100);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.hover-btn:hover {
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.hover-btn.hover-input-btn {
+  min-width: 52px;
+}
+
+/* ---------------------------------------------------------------- watchlist / portfolio cards (mobile) */
+.mf-watchlist-container {
+  row-gap: var(--space-1);
+}
+
+.mf-watchlist-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  padding: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.mf-watchlist-card:hover {
+  border-color: var(--primary-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.mf-watchlist-card .mfwc-info {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2px;
+}
+
+.mf-watchlist-card .isin-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-1);
+}
+
+.mf-watchlist-card .isin-type {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mf-watchlist-card .price-change {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.mf-watchlist-card .name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mf-watchlist-card .category {
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+}
+
+.mf-watchlist-card .confirm {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.mf-watchlist-card .mfwc-config {
+  display: flex;
+  flex-direction: column;
+  row-gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.mf-watchlist-card .mfwc-config-row {
+  display: flex;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+}
+
+.mf-watchlist-card .mfwc-config-row p {
+  display: flex;
+  column-gap: 6px;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.mf-watchlist-card .mfwc-config-row span {
+  font-weight: 600;
+}
+
+.mf-watchlist-card .mfwc-buttons {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: var(--space-1);
+}
+
+.mf-watchlist-card .hover-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sp__hover__options {
+  display: flex;
+  column-gap: var(--space-1);
+}
+
+.sp__hover__buttons {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--primary);
+  border: 1px solid var(--primary-100);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.sp__hover__buttons:hover {
+  color: #FFFFFF;
+  background-color: var(--primary);
+}
+
+/* ---------------------------------------------------------------- summary boxes (buy/sell/sip popups, portfolio summary) */
+.portfolio-config {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-1);
+}
+
+.portfolio-config .portfolio-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.portfolio-config .portfolio-info-box {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 2px;
+  padding: 10px 12px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.portfolio-config .portfolio-info-box span {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.portfolio-config .portfolio-info-box p {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-config .portfolio-info-box p.positive {
+  color: var(--success);
+}
+
+.portfolio-config .portfolio-info-box p.negative {
+  color: var(--danger);
+}
+
+.report-section-button {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------------- chart range pills */
+.mf-range-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 40px;
+  padding: 0 10px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.mf-range-value:hover {
+  color: var(--primary);
+  background-color: var(--primary-50);
+}
+
+.mf-range-value.active__range,
+.chart__range__value.active__range {
+  color: #FFFFFF;
+  background-color: var(--primary);
+}
+
+.mf-range-value.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- popups */
+.swift-mf-popup {
+  position: relative;
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+  padding: var(--space-3);
+  overflow: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.swift-mf-popup.swift-mf-details-popup {
+  width: 1040px;
+  height: calc(100vh - 64px);
+}
+
+.swift-mf-popup-header {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.swift-mf-popup-header-title {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-0);
+}
+
+.swift-mf-popup-name {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.swift-mf-popup-isin {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.swift-mf-popup-text {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: var(--space-0);
+}
+
+.swift-account-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.swift-account-svg:hover {
+  background-color: var(--page-bg);
+}
+
+.swift-mf-popup-body {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+}
+
+.swift-mf-popup-details {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+}
+
+.swift-mf-popup-details .popup-card {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2px;
+  padding: 12px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.swift-mf-bonds-inputs {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-size: var(--font-size-md);
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.swift-mf-bonds-inputs:focus {
+  border-color: var(--primary-light);
+  box-shadow: var(--focus-ring);
+}
+
+.swift-mf-popup-submit-btn,
+.step-button {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.swift-mf-popup-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 12px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: inherit;
+}
+
+.swift-mf-popup-loader p {
+  font-size: var(--font-size-md);
+  color: var(--muted);
+}
+
+.swift-mf-final-popup-body {
+  align-items: center;
+  row-gap: var(--space-1);
+  text-align: center;
+}
+
+.swift-mf-final-popup-body p:first-child {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--success);
+}
+
+.swift-mf-final-popup-body p {
+  font-size: var(--font-size-md);
+  color: var(--muted);
+}
+
+/* Performance popup body */
+.swift-mf-details-popup-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+}
+
+.swift-mf-details-popup-body-flex {
+  overflow: auto;
+}
+
+.swift-mf-details-body-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+}
+
+.swift-mf-head-left {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-1);
+}
+
+.swift-mf-chart-section {
+  width: 100%;
+  min-height: 320px;
+}
+
+.swift-mf-chart-section .chart-section-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.swift-mf-chart-performancemetric {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------- MF account (Account.jsx) */
+.account_heading {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account_heading:first-child {
+  margin-top: 0;
+}
+
+.mf_account_card_container,
+.mf_identity_card_container,
+.mf_bank_container {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-1);
+}
+
+.mf_bank_card_container {
+  padding: 12px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.account_details_cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.account_card {
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 2px;
+}
+
+.account_card_heading {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.account_card_body {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.account_card_Link {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--primary-light);
+  cursor: pointer;
+}
+
+.account_card_Link:hover {
+  text-decoration: underline;
+}
+
+.ach_mandate_button {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.bank-option {
+  display: flex;
+  flex-direction: column;
+}
+
+.bank-option .bank-name {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bank-option .bank-account {
+  font-size: var(--font-size-xs);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- UTR submission page */
+.utr_container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-2);
+  background-color: var(--page-bg);
+}
+
+/* ---------------------------------------------------------------- fund portfolio selector */
+.portfolio__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+}
+
+.portfolio__options .portfolio__selection {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-1);
+}
+
+.portfolio__options .portfolio__customer {
+  min-width: 240px;
+}
+
+/* ---------------------------------------------------------------- MF transactions (MFTransctions.js) */
+.orders-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.orders-wrapper .table-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.orders-wrapper .table-loader {
+  flex: 1;
+  flex-direction: column;
+  row-gap: var(--space-1);
+}
+
+@media only screen and (max-width: 768px) {
+  .mf-container {
+    padding: 12px;
+  }
+
+  .swift-mf-popup {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: var(--space-2);
+    border-radius: 0;
+  }
+
+  .swift-mf-popup.swift-mf-details-popup {
+    width: 100%;
+    height: 100%;
+  }
+
+  .yes_hover .hover-container {
+    opacity: 1;
+  }
+}

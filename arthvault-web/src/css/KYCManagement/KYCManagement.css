@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Arthvault - customer KYC form
+   Components: components/KYCManagement/* (KYCManagement, KYCCustomerInfo,
+   KYCForm, NomineeCard)
+   ========================================================================== */
+
+.swift-kyc-management {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+  padding: var(--space-3);
+  background-color: var(--page-bg);
+}
+
+.swift-kyc-management .client-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--border);
+}
+
+.swift-kyc-management .client-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.swift-kyc-management .client-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Left column: guidance + customer summary */
+.client-content-left {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2);
+  position: sticky;
+  top: var(--space-3);
+}
+
+.client-content-left .kyc-message {
+  padding: var(--space-2);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--primary-50);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.client-content-left .client-info {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-1);
+  padding: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.client-content-left .client-info p {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.client-content-left .client-info p span {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Form grid helpers */
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.flex-row .flex-item {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Nominee sub-form (NomineeCard) */
+.sub-nominee-form {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.sub-nominee-form .nominee-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.sub-nominee-form .nominee-number {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sub-nominee-form .nominee-add,
+.sub-nominee-form .nominee-remove {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #FFFFFF;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.sub-nominee-form .nominee-add {
+  background-color: var(--primary);
+}
+
+.sub-nominee-form .nominee-add:hover {
+  background-color: var(--primary-light);
+}
+
+.sub-nominee-form .nominee-remove {
+  background-color: var(--danger);
+}
+
+.sub-nominee-form .nominee-remove:hover {
+  filter: brightness(0.92);
+}
+
+@media only screen and (max-width: 900px) {
+  .swift-kyc-management {
+    padding: var(--space-2);
+  }
+
+  .swift-kyc-management .client-content {
+    flex-direction: column;
+  }
+
+  .client-content-left {
+    flex-basis: auto;
+    width: 100%;
+    position: static;
+  }
+}

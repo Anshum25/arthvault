@@ -204,8 +204,8 @@ service, shaping the response), so it was not guessed.
 
 | Method | Path | Handler | Auth | Evidence (frontend file) | Status |
 |---|---|---|---|---|---|
-| GET | `/fetch_watchlist` | inline -> fetchValue() | UserAuth | Body/CashPosition/WatchList.js (fragment) | live |
-| POST | `/push_watchlist` | inline -> pushValue() | UserAuth | Body/CashPosition/WatchList.js (fragment) | live |
+| GET | `/fetch_watchlist` | api/WatchList/watchlist.js fetchValue (fixed: no holdings merge) | UserAuth | Body/CashPosition/WatchList.js (fragment); PrivateTrading/api.js | live |
+| POST | `/push_watchlist` | api/WatchList/watchlist.js pushValue (validated, one transaction) | UserAuth | Body/CashPosition/WatchList.js (fragment); PrivateTrading/api.js | live |
 | GET | `/get_quantity/:code` | inline -> getQuantity() | UserAuth | none found | live |
 
 ## Explicit routes (router/index.js)

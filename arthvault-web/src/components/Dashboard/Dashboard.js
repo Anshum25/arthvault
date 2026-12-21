@@ -8,7 +8,7 @@ import "../../css/Dashboard.css";
 const inr = (n, digits = 2) =>
   n === null || n === undefined
     ? "—"
-    : `₹${Number(n).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+    : `${Number(n) < 0 ? "-" : ""}₹${Math.abs(Number(n)).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 const qty = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-IN", { maximumFractionDigits: 4 }));
 const signed = (n, suffix = "") => (n === null || n === undefined ? "—" : `${n > 0 ? "+" : ""}${n.toFixed(2)}${suffix}`);
 const tone = (n) => (n > 0 ? "up" : n < 0 ? "down" : "");

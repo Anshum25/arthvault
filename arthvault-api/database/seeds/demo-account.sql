@@ -6,6 +6,8 @@
 -- Not included on purpose: closing prices (nse_bhav_latest). That table is shared by every
 -- account and the dashboard shows its rows as NSE closes, so made-up prices there would pass
 -- for real market data. Import a real NSE bhavcopy to value the holdings.
+-- The sample buy prices sit a few percent either side of the NSE closes for 18 Dec 2026, so the
+-- holdings show a mix of small gains and losses after `npm run import:bhavcopy`.
 --
 -- Usage: mysql -u <user> -p arthvault_dev < database/seeds/demo-account.sql
 
@@ -20,35 +22,35 @@ DELETE FROM frontend_watchlist WHERE account_code = 'DEMO0001';
 
 -- Holdings: quantity and average cost per share (sample values).
 INSERT INTO managed_holdings (account_code, symbol, quantity, price) VALUES
-  ('DEMO0001', 'RELIANCE',   40, 1265.50),
-  ('DEMO0001', 'TCS',        12, 3980.00),
-  ('DEMO0001', 'HDFCBANK',   30, 1612.25),
-  ('DEMO0001', 'INFY',       25, 1705.80),
-  ('DEMO0001', 'ITC',       150,  438.40),
-  ('DEMO0001', 'SBIN',       60,  795.10),
-  ('DEMO0001', 'BHARTIARTL', 20, 1540.00),
-  ('DEMO0001', 'ASIANPAINT', 10, 2890.00);
+  ('DEMO0001', 'RELIANCE',   40, 1198.40),
+  ('DEMO0001', 'TCS',        12, 2612.00),
+  ('DEMO0001', 'HDFCBANK',   30,  842.30),
+  ('DEMO0001', 'INFY',       25, 1061.75),
+  ('DEMO0001', 'ITC',       150,  318.60),
+  ('DEMO0001', 'SBIN',       60, 1019.50),
+  ('DEMO0001', 'BHARTIARTL', 20, 1938.00),
+  ('DEMO0001', 'ASIANPAINT', 10, 2604.20);
 
 -- Cash ledger: the dashboard shows the latest row's balance.
 INSERT INTO frontend_cash (ACCOUNT_CODE, REMARKS, BALANCE) VALUES
   ('DEMO0001', 'Sample data: funds added', 360000.0000),
-  ('DEMO0001', 'Sample data: balance after purchases', 48215.5000);
+  ('DEMO0001', 'Sample data: balance after purchases', 55145.2500);
 
 -- Stock orders: the buys behind the holdings, plus one rejected and one open order.
 INSERT INTO order_book
   (userOrderID, accountCode, ClientID, portfolioName, `Date`, TradeDate, stockCode, stockName,
    Quantity, Side, orderMode, orderType, order_type, limitPrice, trxnPrice, grossValue, Status)
 VALUES
-  ('DEMO-SO-001', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-03 10:12:00', '2026-11-03', 'RELIANCE',   'Reliance Industries',  40, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1266.00', '1265.50', '50620.00', 'Complete'),
-  ('DEMO-SO-002', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-05 11:40:00', '2026-11-05', 'TCS',        'Tata Consultancy Services', 12, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '3980.00', '3980.00', '47760.00', 'Complete'),
-  ('DEMO-SO-003', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-12 09:58:00', '2026-11-12', 'HDFCBANK',   'HDFC Bank',            30, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1613.00', '1612.25', '48367.50', 'Complete'),
-  ('DEMO-SO-004', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-18 13:21:00', '2026-11-18', 'INFY',       'Infosys',              25, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1706.00', '1705.80', '42645.00', 'Complete'),
-  ('DEMO-SO-005', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-25 10:05:00', '2026-11-25', 'ITC',        'ITC',                 150, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '438.50',  '438.40',  '65760.00', 'Complete'),
-  ('DEMO-SO-006', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-02 14:47:00', '2026-12-02', 'SBIN',       'State Bank of India',  60, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '795.50',  '795.10',  '47706.00', 'Complete'),
-  ('DEMO-SO-007', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-09 11:15:00', '2026-12-09', 'BHARTIARTL', 'Bharti Airtel',        20, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1540.00', '1540.00', '30800.00', 'Complete'),
-  ('DEMO-SO-008', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-15 12:30:00', '2026-12-15', 'ASIANPAINT', 'Asian Paints',         10, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '2890.00', '2890.00', '28900.00', 'Complete'),
-  ('DEMO-SO-009', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-17 09:31:00', NULL,         'TATAMOTORS', 'Tata Motors',          50, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '640.00',  NULL,      NULL,       'Rejected'),
-  ('DEMO-SO-010', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-19 15:02:00', NULL,         'LT',         'Larsen & Toubro',       5, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '3480.00', NULL,      NULL,       'Open');
+  ('DEMO-SO-001', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-03 10:12:00', '2026-11-03', 'RELIANCE',   'Reliance Industries',  40, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1199.00', '1198.40', '47936.00', 'Complete'),
+  ('DEMO-SO-002', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-05 11:40:00', '2026-11-05', 'TCS',        'Tata Consultancy Services', 12, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '2612.00', '2612.00', '31344.00', 'Complete'),
+  ('DEMO-SO-003', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-12 09:58:00', '2026-11-12', 'HDFCBANK',   'HDFC Bank',            30, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '843.00', '842.30', '25269.00', 'Complete'),
+  ('DEMO-SO-004', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-18 13:21:00', '2026-11-18', 'INFY',       'Infosys',              25, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1062.00', '1061.75', '26543.75', 'Complete'),
+  ('DEMO-SO-005', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-11-25 10:05:00', '2026-11-25', 'ITC',        'ITC',                 150, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '319.00', '318.60', '47790.00', 'Complete'),
+  ('DEMO-SO-006', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-02 14:47:00', '2026-12-02', 'SBIN',       'State Bank of India',  60, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1020.00', '1019.50', '61170.00', 'Complete'),
+  ('DEMO-SO-007', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-09 11:15:00', '2026-12-09', 'BHARTIARTL', 'Bharti Airtel',        20, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '1938.00', '1938.00', '38760.00', 'Complete'),
+  ('DEMO-SO-008', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-15 12:30:00', '2026-12-15', 'ASIANPAINT', 'Asian Paints',         10, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '2605.00', '2604.20', '26042.00', 'Complete'),
+  ('DEMO-SO-009', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-17 09:31:00', NULL,         'TMPV',       'Tata Motors Passenger Vehicles', 50, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '252.00',  NULL,      NULL,       'Rejected'),
+  ('DEMO-SO-010', 'DEMO0001', 'DEMO1001', 'Sample data', '2026-12-19 15:02:00', NULL,         'LT',         'Larsen & Toubro',       5, 'Buy', 'CNC', 'LIMIT', 'LIMIT', '4290.00', NULL,      NULL,       'Open');
 
 -- Mutual fund SIP instalments (sample scheme codes).
 INSERT INTO mf_orderbook
@@ -70,7 +72,7 @@ VALUES
 -- Watchlist.
 INSERT INTO frontend_watchlist (account_code, stockCode, position) VALUES
   ('DEMO0001', 'IGL', 1),
-  ('DEMO0001', 'TATAMOTORS', 2),
+  ('DEMO0001', 'TMPV', 2),
   ('DEMO0001', 'MARUTI', 3),
   ('DEMO0001', 'LT', 4),
   ('DEMO0001', 'HINDUNILVR', 5);

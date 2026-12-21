@@ -24,6 +24,7 @@ test("shows totals, prices with dates, and marks unpriced holdings without valui
       holdings: ok({
         items: [
           { symbol: "INFY", quantity: 10, avgCost: 1500, invested: 15000, close: 1600, closeDate: "2026-12-18", value: 16000, pnl: 1000, pnlPct: 6.67 },
+          { symbol: "TCS", quantity: 12, avgCost: 2612, invested: 31344, close: 2540, closeDate: "2026-12-18", value: 30480, pnl: -864, pnlPct: -2.76 },
           { symbol: "NOPRICE", quantity: 5, avgCost: 100, invested: 500, close: null, closeDate: null, value: null, pnl: null, pnlPct: null },
         ],
         totals: { count: 2, priced: 1, unpriced: 1, costUnknown: 0, invested: 15500, value: 16000, pnl: 1000, pnlPct: 6.67, priceDates: ["2026-12-18"] },
@@ -40,6 +41,7 @@ test("shows totals, prices with dates, and marks unpriced holdings without valui
   expect(screen.getAllByText("Not priced").length).toBe(2); // NOPRICE row + IGL watchlist
   expect(screen.getByText("₹2,500.50")).toBeInTheDocument();
   expect(screen.getByText("NSE · Market open")).toBeInTheDocument();
+  expect(screen.getByText("-₹864.00")).toBeInTheDocument(); // minus before the rupee sign
 });
 
 test("empty account shows empty states, not zero values", async () => {

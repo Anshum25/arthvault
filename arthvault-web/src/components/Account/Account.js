@@ -26,6 +26,7 @@ import {
   BookMark,
   Cards,
   ReceiptEdit,
+  OrderBook,
 } from "../CustomComponents/SwiftIcon/Icons";
 
 import Dashboard from "../Dashboard/Dashboard";
@@ -39,6 +40,7 @@ import FamilyPortfolios from "../FamilyManagement/FamilyPortfolios";
 import Smallcase from "../Smallcase/Smallcase";
 import RaiseTicket from "../RaiseTicket/RaiseTicket";
 import MFWatchlistManagement from "../../MFWatchlistManagement/MFWatchlistManagement";
+import PrivateTrading from "../PrivateTrading/PrivateTrading";
 
 // StrategyManagement.js/StrategyManagement.js and RolesManagement/RolesManagement.js
 // survive without a default export, so their sections render the gap-mode placeholder.
@@ -56,6 +58,7 @@ function RolesSection() {
 //   link      - where the menu entry points (defaults to path)
 //   section   - "ACCOUNT" or "GENERAL" (Menu / MoreManagement group by these titles)
 //   allow     - for keys not listed in RolesAccess: which access key implies this one
+//   dev_only  - development builds only; access is enforced by the API (owner allowlist)
 const SECTIONS = [
   { key: "dashboard", path: "dashboard", title: "Dashboard", icon: DashboardIcon, component: Dashboard, section: "ACCOUNT", is_mobile: true },
   { key: "strategy", path: "strategy", title: "Strategy", icon: BoxSearch, component: StrategySection, section: "ACCOUNT", showMobileMore: true },
@@ -71,6 +74,7 @@ const SECTIONS = [
   { key: "watchlist", allow: "portfolio", path: "watchlist", title: "MF Watchlist", icon: BookMark, component: MFWatchlistManagement, section: "GENERAL" },
   { key: "smallcase", allow: "strategy", staff_only: true, path: "smallcase", title: "Smallcase", icon: Cards, component: Smallcase, section: "GENERAL" },
   { key: "ticket", allow: "dashboard", customer_only: true, path: "ticket", title: "Raise Ticket", icon: ReceiptEdit, component: RaiseTicket, section: "GENERAL" },
+  { key: "smartapi", dev_only: true, path: "private-smartapi", title: "Live Market", icon: OrderBook, component: PrivateTrading, section: "GENERAL" },
 ];
 
 const MENU_SECTION_TITLES = ["ACCOUNT", "GENERAL"];
@@ -82,6 +86,8 @@ function GetAllowedSections(role) {
   const access = role_access && Array.isArray(role_access.access) ? role_access.access : ["dashboard"];
 
   return SECTIONS.filter((s) => {
+    // Private single-user SmartAPI page: never part of a production build.
+    if (s.dev_only) return process.env.NODE_ENV !== "production";
     if (s.customer_only && role_type !== "CUSTOMER") return false;
     if (s.staff_only && role_type === "CUSTOMER") return false;
     // Wrapper's fallback always redirects to /account/dashboard, so keep it for every role.

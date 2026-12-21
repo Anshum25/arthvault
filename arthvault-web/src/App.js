@@ -4,6 +4,7 @@ import "./css/BusinessNews/index.css";
 import "./css/App.css";
 import "./css/global.css";
 import "./css/CustomComponents/SwiftComponents.css";
+import "./css/Theme.css";
 import Auth from "./components/AccountComponents/Auth";
 import HeroPage from "./components/HeroPage";
 import MainPage from "./components/MainPage";

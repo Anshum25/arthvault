@@ -11,30 +11,17 @@ export function notRecovered(feature) {
 }
 
 export default function NotRecovered({ name }) {
+  // Styles: .nr-box in css/Theme.css (follows the light/dark theme).
   return (
-    <div
-      role="status"
-      style={{
-        margin: "24px auto",
-        maxWidth: 520,
-        padding: "20px 24px",
-        border: "1px dashed #b8c4bf",
-        borderRadius: 12,
-        background: "#f6f9f8",
-        color: "#29443b",
-        fontFamily: "inherit",
-        textAlign: "center",
-      }}
-    >
-      <div style={{ fontWeight: 700, marginBottom: 6 }}>Coming soon</div>
-      <div style={{ fontSize: 14, opacity: 0.8 }}>
-        This part of {BRAND.NAME} is being rebuilt.
+    <div role="status" className="nr-box">
+      <div className="nr-box__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />
+        </svg>
       </div>
-      {process.env.NODE_ENV !== "production" && name ? (
-        <div style={{ fontSize: 12, opacity: 0.6, marginTop: 8 }}>
-          <code>{name}</code>
-        </div>
-      ) : null}
+      <div className="nr-box__title">Coming soon</div>
+      <div className="nr-box__text">This part of {BRAND.NAME} is being rebuilt.</div>
+      {process.env.NODE_ENV !== "production" && name ? <code className="nr-box__code">{name}</code> : null}
     </div>
   );
 }

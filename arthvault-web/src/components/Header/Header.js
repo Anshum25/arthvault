@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { notRecovered } from "../NotRecovered/NotRecovered";
 import ServerRequest from "../../exports/ServerRequest";
 import { DeleteCookie } from "../../exports/CookieManagement";
+import ThemeToggle from "../CustomComponents/ThemeToggle";
 import "../../css/Dashboard.css";
 const REQUEST_BASE_URL = process.env.REACT_APP_REQUEST_BASE_URL;
 
@@ -95,6 +96,7 @@ function Header({ is_visible, account_info, menuRolesArray }) {
             {info.role_type ? ` · ${String(info.role_type).toLowerCase()}` : ""}
           </span>
         </div>
+        <ThemeToggle />
         <button type="button" className="db-btn" onClick={Logout} disabled={leaving}>
           {leaving ? "Logging out…" : "Log out"}
         </button>

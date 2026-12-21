@@ -1,8 +1,9 @@
 const COLOR_VARS = {
-  SWIFT_COLOR1: '#3179F5',
+  SWIFT_COLOR1: '#6366F1',
   SWIFT_COLOR2: '#FF3888',
   SWIFT_COLOR3: '#36BEAD',
-  SWIFT_COLOR4: 'rgba(1, 22, 39, 0.70)',
+  // Follows the surrounding text colour, so it works in light and dark themes.
+  SWIFT_COLOR4: 'currentColor',
   SWIFT_COLOR5: '#CCCCCC',
   SWIFT_COLOR6: "#ffffff"
 }

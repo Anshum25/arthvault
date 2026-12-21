@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Arthvault - app frame restyle (light + dark)
+   Sidebar, page body, theme toggle, brand mark, "Coming soon" placeholder.
+   Colours come only from the tokens in global.css, so both themes work.
+   Selectors start with ":root .app" so they outrank Account.css, which is
+   bundled later. The phone layout (max-width: 768px in Account.css) is unchanged.
+   ========================================================================== */
+
+:where(body),
+.app {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------------------------------------------------------------- theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  background: var(--primary-50);
+  border-color: var(--primary-100);
+}
+
+.theme-toggle--corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------- "Coming soon" placeholder */
+.nr-box {
+  margin: var(--space-4) auto;
+  max-width: 460px;
+  padding: 28px 28px 24px;
+  text-align: center;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.nr-box__icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  background: var(--primary-50);
+  border-radius: 12px;
+}
+
+.nr-box__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.nr-box__text {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nr-box__code {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------- shell (tablet + desktop) */
+@media (min-width: 769px) {
+  :root .app .swift-wrapper {
+    background: var(--page-bg);
+  }
+
+  :root .app .swift-menu {
+    width: 72px;
+    padding: 16px 12px;
+    row-gap: 20px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    transition: width 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  :root .app .swift-menu.active {
+    width: 240px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  :root .app .swift-menu .swift-menu-logo {
+    width: 100%;
+    height: 44px;
+    padding: 0 7px;
+    cursor: default;
+  }
+
+  :root .app .swift-menu .swift-menu-logo .menu-icon {
+    width: auto;
+  }
+
+  :root .app .swift-menu .swift-menu-icon.swift-menu-logo .menu-text {
+    width: auto;
+    padding-left: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  :root .app .swift-menu .swift-menu-options,
+  :root .app .swift-menu .swift-menu-options .swift-menu-section {
+    row-gap: 6px;
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-section .menu-section-options {
+    row-gap: 2px;
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-section .menu-section-title {
+    padding: 10px 12px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-section .menu-section-line {
+    background-color: var(--border);
+  }
+
+  :root .app .swift-menu .swift-menu-icon {
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 10px;
+    transition: background-color var(--transition);
+  }
+
+  :root .app .swift-menu .swift-menu-icon .menu-icon {
+    width: 24px;
+  }
+
+  :root .app .swift-menu a,
+  :root .app .swift-menu .swift-menu-icon .menu-text {
+    color: var(--muted);
+  }
+
+  :root .app .swift-menu .swift-menu-icon .menu-text {
+    width: auto;
+    padding-left: 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  :root .app .swift-menu svg {
+    color: inherit;
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon:hover {
+    background-color: var(--surface-alt);
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon:hover a,
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon:hover .menu-text {
+    color: var(--text);
+  }
+
+  :root .app .swift-menu .swift-menu-icon.active,
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon.active:hover {
+    background-color: var(--primary-50);
+  }
+
+  :root .app .swift-menu .swift-menu-icon.active a,
+  :root .app .swift-menu .swift-menu-icon.active .menu-text {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Current page: React Router marks the link with .active (the item's own
+     .active class is only set while the menu is hovered open). */
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon:has(a.active) {
+    background-color: var(--primary-50);
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon a.active,
+  :root .app .swift-menu .swift-menu-options .swift-menu-icon a.active .menu-text {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  :root[data-theme="dark"] .app .swift-menu .swift-menu-options .swift-menu-icon a.active,
+  :root[data-theme="dark"] .app .swift-menu .swift-menu-options .swift-menu-icon a.active .menu-text,
+  :root[data-theme="dark"] .app .swift-menu .swift-menu-icon.active a,
+  :root[data-theme="dark"] .app .swift-menu .swift-menu-icon.active .menu-text {
+    color: var(--primary-light);
+  }
+
+  :root .app .swift-body {
+    left: 72px;
+    width: calc(100% - 72px);
+    padding: 0 var(--space-3);
+    row-gap: 0;
+  }
+}
+
+/* Wide screens: sidebar stays open with labels. */
+@media (min-width: 1200px) {
+  :root .app .swift-menu,
+  :root .app .swift-menu.active {
+    width: 240px;
+    box-shadow: none;
+  }
+
+  :root .app .swift-menu .swift-menu-options .swift-menu-section .menu-section-title {
+    opacity: 1;
+  }
+
+  :root .app .swift-body {
+    left: 240px;
+    width: calc(100% - 240px);
+  }
+}

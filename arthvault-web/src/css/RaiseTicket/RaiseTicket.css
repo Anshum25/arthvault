@@ -793,7 +793,7 @@
 
 /* Admin Message Styling */
 .message.admin {
-    color: var(--mf-white);
+    color: var(--on-primary);
     border-radius: 15px;
     display: flex;
     justify-content: flex-end;
@@ -810,16 +810,16 @@
 }
 
 .message.admin .message-content {
-    color: var(--mf-white);
+    color: var(--on-primary);
 }
 
 .message.admin .sender-name {
     font-weight: 700;
-    color: var(--mf-white);
+    color: var(--on-primary);
 }
 
 .message.admin .message-time {
-    color: var(--mf-white);
+    color: var(--on-primary);
 }
 
 .message.admin .message-files {
@@ -831,11 +831,11 @@
 }
 
 .message.admin .message-file a {
-    color: var(--mf-white);
+    color: var(--on-primary);
     text-decoration: none;
     font-size: 12px;
 }
 
 .message.admin .message-file a:hover {
-    color: var(--mf-white);
+    color: var(--on-primary);
 }

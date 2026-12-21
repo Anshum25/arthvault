@@ -4,6 +4,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
+import { initTheme } from "./exports/Theme";
+
+// Apply the saved (or system) light/dark theme before the first paint.
+initTheme();
 
 const queryClient = new QueryClient();
 

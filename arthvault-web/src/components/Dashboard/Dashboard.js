@@ -266,7 +266,6 @@ function Dashboard() {
     <div className="db-page">
       <div className="db-top">
         <div>
-          <h1>Dashboard</h1>
           {data && (
             <p className="db-muted">
               Account {data.accountCode} · Updated {fmtDate(data.generatedAt, true)}

@@ -4,7 +4,7 @@ import { GetRoleType } from "../../exports/RoleTypes";
 import { GetCookie } from "../../exports/CookieManagement";
 import { getDeviceSize } from "../../exports/InteractiveUtils";
 import { ICON_COLORS, More } from "../CustomComponents/SwiftIcon/Icons";
-import LOGO from "../../assets/images/logo.png";
+import BrandMark from "../CustomComponents/BrandMark";
 import BRAND from "../../config/brand";
 
 const DEVICE_SIZE = getDeviceSize();
@@ -29,7 +29,7 @@ function Menu({ menu_array }) {
     >
       <div className="swift-menu-icon swift-menu-logo">
         <div className="menu-icon">
-          <img src={LOGO} alt={`${BRAND.NAME} logo`} />
+          <BrandMark size={34} title={`${BRAND.NAME} logo`} />
         </div>
         <p className="menu-text">
           {BRAND.NAME}
@@ -103,12 +103,8 @@ function MenuOption({ menuOpen, menu, pathname, user_role }) {
         <div className="menu-icon">
           <menu.icon
             size={DEVICE_SIZE === 'S' ? 28 : 22}
-            color={
-              pathname.includes(`/admin/${path}`) ||
-              pathname.includes(`/account/${path}`)
-                ? ICON_COLORS["SWIFT_COLOR4"]
-                : ICON_COLORS["SWIFT_COLOR5"]
-            }
+            // Colour comes from CSS (css/Theme.css): muted, or primary when active.
+            color="currentColor"
           />
         </div>
         <p className="menu-text">

@@ -1,6 +1,6 @@
 import React from 'react';
 
-function SwiftIcon({ size = 18, color = '#000000', path = '' }) {
+function SwiftIcon({ size = 18, color = 'currentColor', path = '' }) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"

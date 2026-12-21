@@ -1,5 +1,6 @@
 import React from "react";
-import LOGO from "../../assets/images/logo.png";
+import BrandMark from "../CustomComponents/BrandMark";
+import ThemeToggle from "../CustomComponents/ThemeToggle";
 import { Link } from "react-router-dom";
 import BRAND from "../../config/brand";
 
@@ -7,7 +8,8 @@ function AccessHeader({header_text}) {
   return (
     <>
       {/* add home page url */}
-      <img src={LOGO} alt={`${BRAND.NAME} logo`} />
+      <ThemeToggle className="theme-toggle--corner" />
+      <BrandMark size={44} title={`${BRAND.NAME} logo`} />
       <h2>
         <Link to="/">
           {BRAND.NAME}

@@ -1,33 +1,39 @@
 /* ==========================================================================
    Arthvault - global design tokens and base styles
-   Brand: deep emerald (trust), gold accent (wealth), calm neutral greys.
+   Two themes: light (default) and dark, selected by <html data-theme="...">
+   (see exports/Theme.js). Brand: indigo accent on cool slate neutrals.
    Base element rules are wrapped in :where() so they carry zero specificity:
    component CSS and MUI class styles always win over them.
    ========================================================================== */
 
 :root {
-  /* ---- palette ---- */
-  --primary: #0B3D2E;
-  --primary-light: #145A43;
-  --primary-50: #E8F1EE;
-  --primary-100: #D2E4DD;
-  --accent: #C9A227;
-  --accent-50: #FAF4E1;
-  --text: #1F2A27;
-  --muted: #5C6B66;
-  --border: #E3E8E6;
-  --border-strong: #CBD3D0;
-  --page-bg: #F4F7F6;
+  /* ---- palette (light) ---- */
+  --primary: #4F46E5;
+  --primary-light: #6366F1;
+  --primary-50: #EEF2FF;
+  --primary-100: #E0E7FF;
+  --on-primary: #FFFFFF;
+  --accent: #F59E0B;
+  --accent-50: #FEF3C7;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --page-bg: #F5F7FB;
   --surface: #FFFFFF;
-  --surface-alt: #FAFCFB;
-  --success: #1E8E5A;
-  --success-50: #E6F4EC;
-  --danger: #C0392B;
-  --danger-50: #FBEAE8;
-  --warning: #D68910;
-  --warning-50: #FBF1E3;
-  --info: #145A43;
-  --info-50: #E8F1EE;
+  --surface-alt: #F8FAFC;
+  --sidebar-bg: #FFFFFF;
+  --success: #16A34A;
+  --success-50: #DCFCE7;
+  --danger: #DC2626;
+  --danger-50: #FEE2E2;
+  --warning: #D97706;
+  --warning-50: #FEF3C7;
+  --warning-text: #92400E;
+  --info: #4F46E5;
+  --info-50: #EEF2FF;
+  --overlay: rgba(255, 255, 255, 0.88);
+  --backdrop: rgba(15, 23, 42, 0.45);
 
   /* ---- spacing (8px scale) ---- */
   --space-0: 4px;
@@ -39,17 +45,17 @@
   --space-6: 48px;
 
   /* ---- radius / elevation ---- */
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(11, 61, 46, 0.06);
-  --shadow-md: 0 4px 16px rgba(11, 61, 46, 0.08);
-  --shadow-lg: 0 12px 32px rgba(11, 61, 46, 0.14);
-  --focus-ring: 0 0 0 3px rgba(20, 90, 67, 0.18);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.22);
 
   /* ---- typography ---- */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -100,6 +106,47 @@
   color: var(--text);
   background-color: var(--page-bg);
   color-scheme: light;
+}
+
+/* ---- dark theme: same token names, so every stylesheet that uses them follows ---- */
+:root[data-theme="dark"] {
+  --primary: #6366F1;
+  --primary-light: #818CF8;
+  --primary-50: rgba(99, 102, 241, 0.14);
+  --primary-100: rgba(99, 102, 241, 0.26);
+  --on-primary: #FFFFFF;
+  --accent: #FBBF24;
+  --accent-50: rgba(251, 191, 36, 0.14);
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --border: #233044;
+  --border-strong: #334155;
+  --page-bg: #0B0F17;
+  --surface: #121926;
+  --surface-alt: #172033;
+  --sidebar-bg: #0E1420;
+  --success: #22C55E;
+  --success-50: rgba(34, 197, 94, 0.14);
+  --danger: #F87171;
+  --danger-50: rgba(248, 113, 113, 0.14);
+  --warning: #FBBF24;
+  --warning-50: rgba(251, 191, 36, 0.14);
+  --warning-text: #FCD34D;
+  --info: #818CF8;
+  --info-50: rgba(99, 102, 241, 0.14);
+  --overlay: rgba(11, 15, 23, 0.88);
+  --backdrop: rgba(0, 0, 0, 0.6);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.35);
+
+  /* Legacy aliases that older stylesheets use as backgrounds. */
+  --white: var(--surface);
+  --mf-white: var(--surface);
+
+  color-scheme: dark;
 }
 
 /* ---------------------------------------------------------------- reset */
@@ -221,7 +268,7 @@
 }
 
 :where(button[type="submit"]) {
-  color: var(--surface);
+  color: var(--on-primary);
   background-color: var(--primary);
   border-color: var(--primary);
 }

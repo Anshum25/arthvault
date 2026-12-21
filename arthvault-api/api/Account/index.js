@@ -4,6 +4,7 @@
 //   GET  /account/funds           cash, ledger, fund requests, withdrawable amount
 //   POST /account/funds/request   record an add-funds (payin, needs UTR) or withdrawal (payout) request
 //   GET  /account/mf              mutual fund holdings, SIPs and orders
+//   GET  /account/reports/gains   realised gains for a financial year (?fy=2026-27), FIFO
 const { ExecuteQuery } = require("../../exports/ExecuteQuery");
 const { conn } = require("../../connection/index");
 const { createAccountService, AccountError } = require("./AccountService");
@@ -57,4 +58,5 @@ module.exports = {
   funds: handler("funds", (req) => service.funds(req.account_code)),
   requestFunds: handler("the fund request", (req) => service.requestFunds(req.account_code, req.body || {})),
   mutualFunds: handler("mutual funds", (req) => service.mutualFunds(req.account_code)),
+  gains: handler("the gains report", (req) => service.gains(req.account_code, req.query || {})),
 };

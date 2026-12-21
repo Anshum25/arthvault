@@ -238,6 +238,7 @@ service, shaping the response), so it was not guessed.
 | GET | `/account/funds` | api/Account/index.js (rebuilt) | UserAuth | FundsManagement/FundsManagement.js | live |
 | POST | `/account/funds/request` | api/Account/index.js (rebuilt; records a Pending request only) | UserAuth | FundsManagement/FundsManagement.js | live |
 | GET | `/account/mf` | api/Account/index.js (rebuilt) | UserAuth | MFManagement/MFManagement.js | live |
+| GET | `/account/reports/gains` | api/Account/index.js (rebuilt) | UserAuth | ReportManagement/ReportManagement.js | live |
 | POST | `/backoffice/sendotpemail` | SendOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | POST | `/backoffice/validateotp` | ValidateOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | GET | `/backoffice/auth` | gap responder | BackofficeAuth | Backoffice/BackofficeAuth.js | stub |

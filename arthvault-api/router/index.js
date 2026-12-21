@@ -198,6 +198,7 @@ live("get", "/account/orders", [UserAuth], AccountPages, "orders");
 live("get", "/account/funds", [UserAuth], AccountPages, "funds");
 live("post", "/account/funds/request", [UserAuth], AccountPages, "requestFunds");
 live("get", "/account/mf", [UserAuth], AccountPages, "mutualFunds");
+live("get", "/account/reports/gains", [UserAuth], AccountPages, "gains");
 
 // ---------------------------------------------------------------------------------------
 // Backoffice (dealer desk). Login endpoints are public; the rest use BackofficeAuth.

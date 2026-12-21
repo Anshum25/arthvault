@@ -13,6 +13,7 @@
 //   broker or places orders.
 
 const { createDashboardService, isoDay } = require("../Dashboard/DashboardService");
+const { computeGains, fyOf, fyRange } = require("./Gains");
 
 const num = (v) => {
   if (v === null || v === undefined || v === "") return null;
@@ -557,7 +558,54 @@ function createAccountService({ query, withTransaction, now = () => new Date() }
     };
   }
 
-  return { portfolio, orders, funds, requestFunds, mutualFunds };
+  // --- Reports: realised gains ----------------------------------------------------------------
+
+  const istDay = (d) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // YYYY-MM-DD
+
+  async function gains(accountCode, params = {}) {
+    const currentFy = fyOf(istDay(now()));
+    const fy = params.fy ? String(params.fy) : currentFy;
+    const range = fyRange(fy);
+    if (!range) throw new AccountError("fy must look like 2026-27");
+
+    const rows = await query(
+      `SELECT tradeOrderID, \`Date\`, TradeDate, stockCode, Quantity, Side, trxnPrice, Brokerage, exchangeTransactionsCharges,
+              stampDuty, STT, SEBICharges, IGST, Status
+         FROM order_book WHERE accountCode = ? ORDER BY \`Date\` ASC, tradeOrderID ASC`,
+      [accountCode]
+    );
+    const executed = [];
+    let skipped = 0;
+    let charges = 0;
+    for (const r of rows) {
+      if (orderGroup(r.Status) !== "COMPLETE") continue;
+      const side = upper(r.Side);
+      const quantity = num(r.Quantity);
+      const price = num(r.trxnPrice);
+      // Trade day: the recorded trade date, else the order's day in IST.
+      const day = isoDay(r.TradeDate) || (r.Date ? istDay(new Date(r.Date)) : null);
+      if (!upper(r.stockCode) || (side !== "BUY" && side !== "SELL") || quantity === null || quantity <= 0 || price === null || !day) {
+        skipped += 1;
+        continue;
+      }
+      if (day >= range.from && day <= range.to) {
+        for (const c of [r.Brokerage, r.exchangeTransactionsCharges, r.stampDuty, r.STT, r.SEBICharges, r.IGST]) charges += num(c) || 0;
+      }
+      executed.push({ symbol: upper(r.stockCode), side, quantity, price, day, seq: r.tradeOrderID });
+    }
+
+    const result = computeGains(executed, fy);
+    const years = new Set([currentFy, ...result.yearsWithSales]);
+    return {
+      ...result,
+      chargesInYear: round2(charges),
+      skippedOrders: skipped,
+      years: [...years].sort().reverse(),
+      currentFy,
+    };
+  }
+
+  return { portfolio, orders, funds, requestFunds, mutualFunds, gains };
 }
 
 module.exports = { createAccountService, AccountError, orderGroup, mfGroup, fundsGroup, FUND_LIMITS };

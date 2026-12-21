@@ -742,10 +742,16 @@ test("the kill switch stops new reviews and confirmations immediately", async ()
 });
 
 // Optional: run the same concurrency checks against a real MySQL/MariaDB with the migration
-// applied. Set TEST_MYSQL_SOCKET (and TEST_MYSQL_DB) to a throwaway database to enable.
-test("MySQL store: compare-and-set and the submission lock hold under concurrency", { skip: !process.env.TEST_MYSQL_SOCKET }, async () => {
+// applied. Set TEST_MYSQL_SOCKET or TEST_MYSQL_HOST (plus TEST_MYSQL_PORT, TEST_MYSQL_USER,
+// TEST_MYSQL_PASSWORD) and TEST_MYSQL_DB, naming a throwaway database, to enable.
+const testMysqlTarget = process.env.TEST_MYSQL_SOCKET
+  ? { socketPath: process.env.TEST_MYSQL_SOCKET }
+  : process.env.TEST_MYSQL_HOST
+    ? { host: process.env.TEST_MYSQL_HOST, port: Number(process.env.TEST_MYSQL_PORT) || 3306 }
+    : null;
+test("MySQL store: compare-and-set and the submission lock hold under concurrency", { skip: !testMysqlTarget }, async () => {
   const mysql = require("mysql");
-  const pool = mysql.createPool({ socketPath: process.env.TEST_MYSQL_SOCKET, user: process.env.TEST_MYSQL_USER || "root", database: process.env.TEST_MYSQL_DB, connectionLimit: 8 });
+  const pool = mysql.createPool({ ...testMysqlTarget, user: process.env.TEST_MYSQL_USER || "root", password: process.env.TEST_MYSQL_PASSWORD, database: process.env.TEST_MYSQL_DB, connectionLimit: 8 });
   const { createMysqlOrderStore } = require("../broker/orders/orderStore");
   const store = createMysqlOrderStore(pool);
   const sql = (s) => new Promise((ok, fail) => pool.query(s, (e, r) => (e ? fail(e) : ok(r))));

@@ -1,5 +1,9 @@
-import React from "react";
-import NotRecovered, { notRecovered } from "../NotRecovered/NotRecovered";
+import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { notRecovered } from "../NotRecovered/NotRecovered";
+import ServerRequest from "../../exports/ServerRequest";
+import { DeleteCookie } from "../../exports/CookieManagement";
+import "../../css/Dashboard.css";
 const REQUEST_BASE_URL = process.env.REACT_APP_REQUEST_BASE_URL;
 
 class HighLightText extends React.PureComponent {
@@ -48,7 +52,56 @@ function OpenSymbol(symbol) {
 */
 function OpenSymbol(symbol) { return notRecovered("StockSuggestion.OpenSymbol"); }
 
-function Header({ is_visible, setAccountCode, account_info }) { return <NotRecovered name="Header" />; }
+// Rebuilt header: current page title, signed-in account and logout. The original's stock search,
+// account switcher and notifications were lost (see the fragments in this file and HeaderOptions.js).
+const SESSION_COOKIES = ["token", "role", "advisor", "app", "auth_token"];
+
+function PageTitle(pathname, menuRolesArray) {
+  const segment = (pathname.split("/account/")[1] || "").split("/")[0];
+  for (const group of menuRolesArray || []) {
+    for (const option of group.options || []) {
+      if (String(option.path || "").split("/")[0] === segment) return option.title;
+    }
+  }
+  return "";
+}
+
+function Header({ is_visible, account_info, menuRolesArray }) {
+  const navigate = useNavigate();
+  const { pathname = "" } = useLocation();
+  const [leaving, setLeaving] = useState(false);
+
+  if (!is_visible) return null;
+
+  const info = account_info && !account_info.error ? account_info.data || {} : {};
+  const title = PageTitle(pathname, menuRolesArray);
+
+  async function Logout() {
+    setLeaving(true);
+    // Clears the server-side app-login flag and the session cookies; continue locally regardless.
+    await ServerRequest({ method: "POST", url: "/access/logout", data: {} });
+    SESSION_COOKIES.forEach(DeleteCookie);
+    navigate("/login", { replace: true });
+  }
+
+  return (
+    <header className="av-header">
+      <h1 className="av-header__title">{title}</h1>
+      <div className="av-header__right">
+        <div className="av-header__user">
+          <span className="av-header__name">{info.name || "Signed in"}</span>
+          <span className="av-header__meta">
+            {info.account_code || ""}
+            {info.role_type ? ` · ${String(info.role_type).toLowerCase()}` : ""}
+          </span>
+        </div>
+        <button type="button" className="db-btn" onClick={Logout} disabled={leaving}>
+          {leaving ? "Logging out…" : "Log out"}
+        </button>
+      </div>
+    </header>
+  );
+}
 
 /* RECOVERED FRAGMENT (incomplete, kept for rebuilding):
    Inner function of Header; depends on lost state (setLoading, search, searchTab).

@@ -232,6 +232,7 @@ service, shaping the response), so it was not guessed.
 | POST | `/access/signup/account` | api/AccessManagement/routes.js (see ROUTE_MAP.md) | none | AccessManagement/AccessSignup.js (fragment); AccessManagement/AccessSignupNew.js (fragment) | live |
 | GET | `/checktoken` | api/AccessManagement/routes.js (see ROUTE_MAP.md) | UserAuth | AccountComponents/Auth.js | live |
 | GET | `/getuserinfo` | api/AccessManagement/routes.js (see ROUTE_MAP.md) | UserAuth | MainPage.js | live |
+| GET | `/dashboard` | api/Dashboard/index.js (rebuilt) | UserAuth | Dashboard/Dashboard.js | live |
 | POST | `/backoffice/sendotpemail` | SendOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | POST | `/backoffice/validateotp` | ValidateOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | GET | `/backoffice/auth` | gap responder | BackofficeAuth | Backoffice/BackofficeAuth.js | stub |

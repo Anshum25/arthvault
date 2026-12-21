@@ -187,6 +187,10 @@ live("post", "/access/signup/account", [], Access, "signupAccount");
 live("get", "/checktoken", [UserAuth], Access, "checkToken");
 live("get", "/getuserinfo", [UserAuth], Access, "getUserInfo");
 
+// Dashboard (rebuilt): summary for the logged-in account from ArthVault's own tables.
+const Dashboard = load("../api/Dashboard/index");
+live("get", "/dashboard", [UserAuth], Dashboard, "summary");
+
 // ---------------------------------------------------------------------------------------
 // Backoffice (dealer desk). Login endpoints are public; the rest use BackofficeAuth.
 // ---------------------------------------------------------------------------------------

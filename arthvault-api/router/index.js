@@ -208,6 +208,12 @@ live("post", "/account/family/:id/invite", [UserAuth], AccountPages, "familyInvi
 live("post", "/account/family/:id/verify", [UserAuth], AccountPages, "familyVerify");
 live("delete", "/account/family/:id/members/:account", [UserAuth], AccountPages, "familyRemoveMember");
 live("post", "/account/family/:id/leave", [UserAuth], AccountPages, "familyLeave");
+live("get", "/account/support", [UserAuth], AccountPages, "supportList");
+live("post", "/account/support", [UserAuth], AccountPages, "supportCreate");
+live("get", "/account/support/:id", [UserAuth], AccountPages, "supportGet");
+live("post", "/account/support/:id/reply", [UserAuth], AccountPages, "supportReply");
+live("post", "/account/support/:id/close", [UserAuth], AccountPages, "supportClose");
+live("get", "/account/support/:id/files/:fileId", [UserAuth], AccountPages, "supportAttachment");
 
 // ---------------------------------------------------------------------------------------
 // Backoffice (dealer desk). Login endpoints are public; the rest use BackofficeAuth.

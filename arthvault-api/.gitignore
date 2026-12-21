@@ -7,3 +7,6 @@ logs/
 
 # Instrument master cache (public data) for the private SmartAPI integration
 .cache/
+
+# Support ticket attachments (customer uploads)
+storage/

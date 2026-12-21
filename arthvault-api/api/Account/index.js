@@ -15,10 +15,20 @@
 //   POST /account/family/:id/verify            add the member { inviteId, code }
 //   DELETE /account/family/:id/members/:account remove a member
 //   POST /account/family/:id/leave             leave someone else's family portfolio
+//   Support tickets (see Support.js):
+//   GET  /account/support                      my tickets, counts and the topic list
+//   POST /account/support                      open a ticket { topic, subject, message } + up to 3 files
+//   GET  /account/support/:id                  the conversation
+//   POST /account/support/:id/reply            reply { message } + up to 3 files (reopens a closed ticket)
+//   POST /account/support/:id/close            close
+//   GET  /account/support/:id/files/:fileId    download an attachment (owner only)
 const { ExecuteQuery } = require("../../exports/ExecuteQuery");
 const { conn } = require("../../connection/index");
 const { createAccountService, AccountError } = require("./AccountService");
 const { createFamilyService, FamilyError } = require("./Family");
+const { createSupportService, SupportError, LIMITS: SUPPORT_LIMITS } = require("./Support");
+const { createTicketFiles } = require("./TicketFiles");
+const multer = require("multer");
 const { createDashboardService } = require("../Dashboard/DashboardService");
 
 function withTransaction(fn) {
@@ -78,13 +88,59 @@ const family = createFamilyService({
   deliver: deliverFamilyCode,
 });
 
+const support = createSupportService({ query: ExecuteQuery, withTransaction, files: createTicketFiles() });
+
+// Attachments are read into memory (max 3 x 5 MB) so Support.js can check their content before
+// anything is written to disk. Runs after UserAuth, so only signed-in customers can upload.
+const ticketUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: SUPPORT_LIMITS.fileBytes, files: SUPPORT_LIMITS.filesPerMessage, fields: 5, fieldSize: 16 * 1024, parts: 10 },
+}).array("files", SUPPORT_LIMITS.filesPerMessage);
+
+function withUpload(next) {
+  return (req, res) =>
+    ticketUpload(req, res, (err) => {
+      if (!err) return next(req, res);
+      const message =
+        err.code === "LIMIT_FILE_SIZE"
+          ? "Each file must be 5 MB or smaller"
+          : err.code === "LIMIT_FILE_COUNT" || err.code === "LIMIT_UNEXPECTED_FILE"
+            ? `Attach at most ${SUPPORT_LIMITS.filesPerMessage} files`
+            : "Couldn't read the upload";
+      return res.status(400).json({ error: true, message });
+    });
+}
+
+async function sendAttachment(req, res) {
+  if (!req.account_code) return res.status(401).json({ error: true, message: "Sign in first" });
+  try {
+    const file = await support.attachment(req.account_code, req.params.id, req.params.fileId);
+    const ascii = file.name.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "");
+    res.setHeader("Content-Type", file.mime);
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Content-Security-Policy", "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox");
+    res.setHeader("Cache-Control", "private, no-store");
+    res.setHeader(
+      "Content-Disposition",
+      `${file.mime === "application/pdf" ? "attachment" : "inline"}; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(file.name)}`
+    );
+    return res.sendFile(file.path, (err) => {
+      if (err && !res.headersSent) res.status(404).json({ error: true, message: "File not found" });
+    });
+  } catch (err) {
+    if (err instanceof SupportError) return res.status(err.status).json({ error: true, message: err.message });
+    console.error("[account] attachment failed:", (err && (err.code || err.message)) || err);
+    return res.status(500).json({ error: true, message: "Couldn't load the file" });
+  }
+}
+
 function handler(label, fn) {
   return async (req, res) => {
     if (!req.account_code) return res.status(401).json({ error: true, message: "Sign in first" });
     try {
       return res.json({ error: false, data: await fn(req) });
     } catch (err) {
-      if (err instanceof AccountError || err instanceof FamilyError) return res.status(err.status).json({ error: true, message: err.message });
+      if (err instanceof AccountError || err instanceof FamilyError || err instanceof SupportError) return res.status(err.status).json({ error: true, message: err.message });
       console.error(`[account] ${label} failed:`, (err && (err.code || err.message)) || err);
       return res.status(500).json({ error: true, message: `Couldn't load ${label}` });
     }
@@ -107,4 +163,10 @@ module.exports = {
   familyVerify: handler("the invite", (req) => family.verify(req.account_code, req.params.id, req.body || {})),
   familyRemoveMember: handler("the member", (req) => family.removeMember(req.account_code, req.params.id, req.params.account)),
   familyLeave: handler("the family portfolio", (req) => family.leave(req.account_code, req.params.id)),
+  supportList: handler("your tickets", (req) => support.list(req.account_code)),
+  supportCreate: withUpload(handler("the ticket", (req) => support.create(req.account_code, req.body || {}, req.files))),
+  supportGet: handler("the ticket", (req) => support.get(req.account_code, req.params.id)),
+  supportReply: withUpload(handler("the reply", (req) => support.reply(req.account_code, req.params.id, req.body || {}, req.files))),
+  supportClose: handler("the ticket", (req) => support.close(req.account_code, req.params.id)),
+  supportAttachment: sendAttachment,
 };

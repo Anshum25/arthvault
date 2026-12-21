@@ -248,6 +248,12 @@ service, shaping the response), so it was not guessed.
 | POST | `/account/family/:id/verify` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
 | DELETE | `/account/family/:id/members/:account` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
 | POST | `/account/family/:id/leave` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| GET | `/account/support` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
+| POST | `/account/support` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
+| GET | `/account/support/:id` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
+| POST | `/account/support/:id/reply` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
+| POST | `/account/support/:id/close` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
+| GET | `/account/support/:id/files/:fileId` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
 | POST | `/backoffice/sendotpemail` | SendOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | POST | `/backoffice/validateotp` | ValidateOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | GET | `/backoffice/auth` | gap responder | BackofficeAuth | Backoffice/BackofficeAuth.js | stub |

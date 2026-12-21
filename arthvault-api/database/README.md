@@ -11,6 +11,8 @@ as the production schema.
 | `seed.sql` | Reference rows whose key values appear literally in the code: 3 roles and 3 broker rows. Uses `INSERT IGNORE` and has an evidence comment per row. |
 | `seeds/demo-family-member.sql` | Development only: a second sample customer, `DEMO0002` (no login), with a few holdings, to try family portfolios from the demo account (invite with email `demo.member@example.invalid`, PAN `ZZZZZ9999Z`). Remove with `seeds/demo-family-member-remove.sql`. |
 | `migrations/2026-12-21-family-invites.sql` | Table for family portfolio invite codes (salted hashes only). Needed by the Family Portfolios page. |
+| `migrations/2026-12-21-support-tickets.sql` | Adds owner, topic, subject and timestamps to `tickets`, plus `ticket_messages` and `ticket_attachments`, and fills the topic list. Needed by the Raise Ticket page. Attachment files are stored on disk in `TICKET_FILES_DIR` (default `arthvault-api/storage/ticket-files`, git-ignored), never in the database or the repo. |
+| `seeds/demo-support-tickets.sql` | Development only: two sample tickets for `DEMO0001` (one answered, one closed). Remove with `seeds/demo-support-tickets-remove.sql`. |
 | `seeds/demo-account.sql` | Development only: sample holdings, cash, stock and MF orders, fund requests and watchlist for the demo account `DEMO0001`. Re-runnable (replaces that account's rows); remove with `seeds/demo-account-remove.sql`. No closing prices on purpose (`nse_bhav_latest` is shared and shown as real NSE closes). |
 
 ## How to load

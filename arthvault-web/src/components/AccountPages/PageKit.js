@@ -64,6 +64,7 @@ const BADGE_TONE = {
   COMPLETE: "ok",
   APPROVED: "ok",
   ALLOTTED: "ok",
+  ANSWERED: "ok",
   OPEN: "info",
   PENDING: "info",
   REJECTED: "bad",

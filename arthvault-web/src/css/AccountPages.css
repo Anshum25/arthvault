@@ -86,3 +86,24 @@
 .ap-btn-danger { border: 0; background: var(--danger); color: #fff; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
 .ap-btn-danger:disabled { opacity: 0.55; cursor: default; }
 .ap-danger-text { color: var(--danger); }
+
+/* Raise Ticket */
+.ap-form--wide { max-width: 640px; }
+.ap-textarea { height: auto; min-height: 120px; resize: vertical; line-height: 1.5; }
+.ap-count { align-self: flex-end; font-weight: 400; }
+.ap-picker__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ap-ticket__head { align-items: flex-start; gap: 12px; }
+.ap-ticket__head h2 { margin: 0 0 2px; }
+.ap-thread { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ap-msg { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; max-width: 760px; background: var(--surface); }
+.ap-msg--you { align-self: flex-end; background: color-mix(in srgb, var(--primary) 7%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 25%, var(--border)); }
+.ap-msg--support { align-self: flex-start; }
+.ap-msg__meta { display: flex; align-items: baseline; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+.ap-msg__body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.55; color: var(--text); }
+.ap-files { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-file { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 13px; background: var(--page-bg); max-width: 100%; }
+.ap-file > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.ap-file a { color: var(--primary); text-decoration: none; }
+.ap-attach { display: flex; flex-direction: column; gap: 6px; }
+.ap-attach__add { align-self: flex-start; }
+.ap-reply { border-top: 1px solid var(--border); padding-top: 16px; max-width: none; }

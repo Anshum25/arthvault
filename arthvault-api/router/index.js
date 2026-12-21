@@ -214,6 +214,10 @@ live("get", "/account/support/:id", [UserAuth], AccountPages, "supportGet");
 live("post", "/account/support/:id/reply", [UserAuth], AccountPages, "supportReply");
 live("post", "/account/support/:id/close", [UserAuth], AccountPages, "supportClose");
 live("get", "/account/support/:id/files/:fileId", [UserAuth], AccountPages, "supportAttachment");
+live("get", "/account/mf-watchlist", [UserAuth], AccountPages, "mfWatchlist");
+live("get", "/account/mf-watchlist/search", [UserAuth], AccountPages, "mfWatchlistSearch");
+live("post", "/account/mf-watchlist", [UserAuth], AccountPages, "mfWatchlistAdd");
+live("delete", "/account/mf-watchlist/:code", [UserAuth], AccountPages, "mfWatchlistRemove");
 
 // ---------------------------------------------------------------------------------------
 // Backoffice (dealer desk). Login endpoints are public; the rest use BackofficeAuth.

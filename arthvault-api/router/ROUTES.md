@@ -254,6 +254,10 @@ service, shaping the response), so it was not guessed.
 | POST | `/account/support/:id/reply` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
 | POST | `/account/support/:id/close` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
 | GET | `/account/support/:id/files/:fileId` | api/Account/Support.js (rebuilt; owner-only, files checked by content) | UserAuth | RaiseTicket/RaiseTicket.js | live |
+| GET | `/account/mf-watchlist` | api/Account/MfWatchlist.js (rebuilt; AMFI NAVs with dates) | UserAuth | MFWatchlistManagement/MFWatchlistManagement.jsx | live |
+| GET | `/account/mf-watchlist/search` | api/Account/MfWatchlist.js (rebuilt; AMFI NAVs with dates) | UserAuth | MFWatchlistManagement/MFWatchlistManagement.jsx | live |
+| POST | `/account/mf-watchlist` | api/Account/MfWatchlist.js (rebuilt; AMFI NAVs with dates) | UserAuth | MFWatchlistManagement/MFWatchlistManagement.jsx | live |
+| DELETE | `/account/mf-watchlist/:code` | api/Account/MfWatchlist.js (rebuilt; AMFI NAVs with dates) | UserAuth | MFWatchlistManagement/MFWatchlistManagement.jsx | live |
 | POST | `/backoffice/sendotpemail` | SendOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | POST | `/backoffice/validateotp` | ValidateOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | GET | `/backoffice/auth` | gap responder | BackofficeAuth | Backoffice/BackofficeAuth.js | stub |

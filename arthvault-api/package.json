@@ -7,7 +7,8 @@
     "start": "node index",
     "dev": "nodemon index",
     "test": "node --test test/*.test.js",
-    "import:bhavcopy": "node scripts/import-bhavcopy.js"
+    "import:bhavcopy": "node scripts/import-bhavcopy.js",
+    "import:amfi-nav": "node scripts/import-amfi-nav.js"
   },
   "keywords": [],
   "author": "",

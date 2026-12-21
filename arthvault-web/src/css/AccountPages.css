@@ -107,3 +107,19 @@
 .ap-attach { display: flex; flex-direction: column; gap: 6px; }
 .ap-attach__add { align-self: flex-start; }
 .ap-reply { border-top: 1px solid var(--border); padding-top: 16px; max-width: none; }
+
+/* MF Watchlist */
+.ap-input--grow { flex: 1 1 320px; }
+.ap-block { display: block; }
+.ap-results { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; }
+.ap-result { display: grid; grid-template-columns: minmax(0, 1fr) auto 80px; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+.ap-result:first-child { border-top: 0; }
+.ap-result__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ap-result__action { justify-self: end; }
+.ap-scheme { min-width: 240px; max-width: 420px; white-space: normal; }
+.ap-sort-btn { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+.ap-sort-btn:hover { color: var(--text); }
+.ap-spark { display: block; }
+.ap-spark.up { color: var(--success); }
+.ap-spark.down { color: var(--danger); }
+.db-table-wrap + .ap-help { margin-top: 12px; }

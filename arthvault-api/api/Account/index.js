@@ -22,12 +22,18 @@
 //   POST /account/support/:id/reply            reply { message } + up to 3 files (reopens a closed ticket)
 //   POST /account/support/:id/close            close
 //   GET  /account/support/:id/files/:fileId    download an attachment (owner only)
+//   MF watchlist (see MfWatchlist.js; NAVs from AMFI via npm run import:amfi-nav):
+//   GET  /account/mf-watchlist                 my schemes with dated NAVs and returns
+//   GET  /account/mf-watchlist/search          ?q=&plan=direct|regular
+//   POST /account/mf-watchlist                 add { code }
+//   DELETE /account/mf-watchlist/:code         remove
 const { ExecuteQuery } = require("../../exports/ExecuteQuery");
 const { conn } = require("../../connection/index");
 const { createAccountService, AccountError } = require("./AccountService");
 const { createFamilyService, FamilyError } = require("./Family");
 const { createSupportService, SupportError, LIMITS: SUPPORT_LIMITS } = require("./Support");
 const { createTicketFiles } = require("./TicketFiles");
+const { createMfWatchlistService, WatchlistError } = require("./MfWatchlist");
 const multer = require("multer");
 const { createDashboardService } = require("../Dashboard/DashboardService");
 
@@ -88,6 +94,7 @@ const family = createFamilyService({
   deliver: deliverFamilyCode,
 });
 
+const mfWatchlist = createMfWatchlistService({ query: ExecuteQuery });
 const support = createSupportService({ query: ExecuteQuery, withTransaction, files: createTicketFiles() });
 
 // Attachments are read into memory (max 3 x 5 MB) so Support.js can check their content before
@@ -140,7 +147,7 @@ function handler(label, fn) {
     try {
       return res.json({ error: false, data: await fn(req) });
     } catch (err) {
-      if (err instanceof AccountError || err instanceof FamilyError || err instanceof SupportError) return res.status(err.status).json({ error: true, message: err.message });
+      if (err instanceof AccountError || err instanceof FamilyError || err instanceof SupportError || err instanceof WatchlistError) return res.status(err.status).json({ error: true, message: err.message });
       console.error(`[account] ${label} failed:`, (err && (err.code || err.message)) || err);
       return res.status(500).json({ error: true, message: `Couldn't load ${label}` });
     }
@@ -169,4 +176,8 @@ module.exports = {
   supportReply: withUpload(handler("the reply", (req) => support.reply(req.account_code, req.params.id, req.body || {}, req.files))),
   supportClose: handler("the ticket", (req) => support.close(req.account_code, req.params.id)),
   supportAttachment: sendAttachment,
+  mfWatchlist: handler("your watchlist", (req) => mfWatchlist.list(req.account_code)),
+  mfWatchlistSearch: handler("search results", (req) => mfWatchlist.search(req.account_code, req.query || {})),
+  mfWatchlistAdd: handler("your watchlist", (req) => mfWatchlist.add(req.account_code, req.body || {})),
+  mfWatchlistRemove: handler("your watchlist", (req) => mfWatchlist.remove(req.account_code, req.params.code)),
 };

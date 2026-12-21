@@ -13,6 +13,8 @@ as the production schema.
 | `migrations/2026-12-21-family-invites.sql` | Table for family portfolio invite codes (salted hashes only). Needed by the Family Portfolios page. |
 | `migrations/2026-12-21-support-tickets.sql` | Adds owner, topic, subject and timestamps to `tickets`, plus `ticket_messages` and `ticket_attachments`, and fills the topic list. Needed by the Raise Ticket page. Attachment files are stored on disk in `TICKET_FILES_DIR` (default `arthvault-api/storage/ticket-files`, git-ignored), never in the database or the repo. |
 | `seeds/demo-support-tickets.sql` | Development only: two sample tickets for `DEMO0001` (one answered, one closed). Remove with `seeds/demo-support-tickets-remove.sql`. |
+| `migrations/2026-12-21-mf-nav.sql` | AMFI scheme list and dated NAV history (`mf_schemes`, `mf_nav_history`), and the AMFI code on `frontend_mf_watchlist`. Needed by the MF Watchlist page; fill with `npm run import:amfi-nav`. |
+| `seeds/demo-mf-watchlist.sql` | Development only: four schemes on `DEMO0001`'s MF watchlist. |
 | `seeds/demo-account.sql` | Development only: sample holdings, cash, stock and MF orders, fund requests and watchlist for the demo account `DEMO0001`. Re-runnable (replaces that account's rows); remove with `seeds/demo-account-remove.sql`. No closing prices on purpose (`nse_bhav_latest` is shared and shown as real NSE closes). |
 
 ## How to load
@@ -64,6 +66,30 @@ npm run import:bhavcopy -- --date 2026-12-18 --dry-run   # parse and report only
   close (usually by about 6 pm IST), so run the import once per trading day.
 - If NSE refuses the automated download (403), download the file from
   nseindia.com > All Reports > Equities > "CM - Bhavcopy" and pass its path.
+
+## Mutual fund NAVs (`mf_schemes`, `mf_nav_history`)
+
+The MF Watchlist shows NAVs published by AMFI (the Association of Mutual Funds
+in India), which posts every scheme's NAV once a day. Load them with:
+
+```bash
+npm run import:amfi-nav -- --latest                            # today's NAVAll.txt (run daily)
+npm run import:amfi-nav -- --from 2025-12-15 --to 2026-12-20   # backfill history, 30 days per download
+npm run import:amfi-nav -- ~/Downloads/NAVAll.txt --dry-run    # a downloaded file; parse and report only
+```
+
+- Reads both AMFI files: the latest NAVs (`NAVAll.txt`) and the NAV history
+  report. Their columns are in a different order and are found by header name.
+- Every NAV keeps its own date. AMFI's latest file also lists closed or
+  suspended schemes whose last NAV is years old; the watchlist marks those as
+  "Not updated since …". Rows with a zero NAV are skipped.
+- Each import is one transaction and can be re-run: NAVs are upserted by
+  (scheme, date), and a scheme's latest NAV never moves back to an older date.
+- Returns (1W to 1Y) and day change use only stored NAVs. Backfill a year of
+  history once so they can be shown; without it they show "—". A year is about
+  2.2 million rows (~165 MB).
+- AMFI publishes by about 11 pm IST. If the download fails, save the file from
+  amfiindia.com and pass its path.
 
 ## How the schema was inferred
 

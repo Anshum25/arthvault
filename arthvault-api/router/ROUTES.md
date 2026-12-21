@@ -239,6 +239,15 @@ service, shaping the response), so it was not guessed.
 | POST | `/account/funds/request` | api/Account/index.js (rebuilt; records a Pending request only) | UserAuth | FundsManagement/FundsManagement.js | live |
 | GET | `/account/mf` | api/Account/index.js (rebuilt) | UserAuth | MFManagement/MFManagement.js | live |
 | GET | `/account/reports/gains` | api/Account/index.js (rebuilt) | UserAuth | ReportManagement/ReportManagement.js | live |
+| GET | `/account/family` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| POST | `/account/family` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| GET | `/account/family/:id` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| PATCH | `/account/family/:id` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| DELETE | `/account/family/:id` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| POST | `/account/family/:id/invite` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| POST | `/account/family/:id/verify` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| DELETE | `/account/family/:id/members/:account` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
+| POST | `/account/family/:id/leave` | api/Account/Family.js (rebuilt; members added only with their emailed code) | UserAuth | FamilyManagement/FamilyPortfolios.js | live |
 | POST | `/backoffice/sendotpemail` | SendOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | POST | `/backoffice/validateotp` | ValidateOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | GET | `/backoffice/auth` | gap responder | BackofficeAuth | Backoffice/BackofficeAuth.js | stub |

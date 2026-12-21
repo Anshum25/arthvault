@@ -9,6 +9,8 @@ as the production schema.
 |------|----------|
 | `schema.sql` | 74 `CREATE TABLE IF NOT EXISTS` statements. Each has an `-- inferred from:` comment listing the source files. |
 | `seed.sql` | Reference rows whose key values appear literally in the code: 3 roles and 3 broker rows. Uses `INSERT IGNORE` and has an evidence comment per row. |
+| `seeds/demo-family-member.sql` | Development only: a second sample customer, `DEMO0002` (no login), with a few holdings, to try family portfolios from the demo account (invite with email `demo.member@example.invalid`, PAN `ZZZZZ9999Z`). Remove with `seeds/demo-family-member-remove.sql`. |
+| `migrations/2026-12-21-family-invites.sql` | Table for family portfolio invite codes (salted hashes only). Needed by the Family Portfolios page. |
 | `seeds/demo-account.sql` | Development only: sample holdings, cash, stock and MF orders, fund requests and watchlist for the demo account `DEMO0001`. Re-runnable (replaces that account's rows); remove with `seeds/demo-account-remove.sql`. No closing prices on purpose (`nse_bhav_latest` is shared and shown as real NSE closes). |
 
 ## How to load

@@ -199,6 +199,15 @@ live("get", "/account/funds", [UserAuth], AccountPages, "funds");
 live("post", "/account/funds/request", [UserAuth], AccountPages, "requestFunds");
 live("get", "/account/mf", [UserAuth], AccountPages, "mutualFunds");
 live("get", "/account/reports/gains", [UserAuth], AccountPages, "gains");
+live("get", "/account/family", [UserAuth], AccountPages, "familyList");
+live("post", "/account/family", [UserAuth], AccountPages, "familyCreate");
+live("get", "/account/family/:id", [UserAuth], AccountPages, "familyDetails");
+live("patch", "/account/family/:id", [UserAuth], AccountPages, "familyUpdate");
+live("delete", "/account/family/:id", [UserAuth], AccountPages, "familyRemove");
+live("post", "/account/family/:id/invite", [UserAuth], AccountPages, "familyInvite");
+live("post", "/account/family/:id/verify", [UserAuth], AccountPages, "familyVerify");
+live("delete", "/account/family/:id/members/:account", [UserAuth], AccountPages, "familyRemoveMember");
+live("post", "/account/family/:id/leave", [UserAuth], AccountPages, "familyLeave");
 
 // ---------------------------------------------------------------------------------------
 // Backoffice (dealer desk). Login endpoints are public; the rest use BackofficeAuth.

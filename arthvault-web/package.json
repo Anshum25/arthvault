@@ -70,5 +70,8 @@
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "^5.10.0",
     "gh-pages": "^3.2.3"
+  },
+  "overrides": {
+    "babel-preset-current-node-syntax": "1.0.1"
   }
 }

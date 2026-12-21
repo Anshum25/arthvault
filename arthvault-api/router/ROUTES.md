@@ -233,6 +233,11 @@ service, shaping the response), so it was not guessed.
 | GET | `/checktoken` | api/AccessManagement/routes.js (see ROUTE_MAP.md) | UserAuth | AccountComponents/Auth.js | live |
 | GET | `/getuserinfo` | api/AccessManagement/routes.js (see ROUTE_MAP.md) | UserAuth | MainPage.js | live |
 | GET | `/dashboard` | api/Dashboard/index.js (rebuilt) | UserAuth | Dashboard/Dashboard.js | live |
+| GET | `/account/portfolio` | api/Account/index.js (rebuilt) | UserAuth | PortfolioManagement/PortfolioManagement.js | live |
+| GET | `/account/orders` | api/Account/index.js (rebuilt) | UserAuth | TransactionManagement/TransactionManagement.js | live |
+| GET | `/account/funds` | api/Account/index.js (rebuilt) | UserAuth | FundsManagement/FundsManagement.js | live |
+| POST | `/account/funds/request` | api/Account/index.js (rebuilt; records a Pending request only) | UserAuth | FundsManagement/FundsManagement.js | live |
+| GET | `/account/mf` | api/Account/index.js (rebuilt) | UserAuth | MFManagement/MFManagement.js | live |
 | POST | `/backoffice/sendotpemail` | SendOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | POST | `/backoffice/validateotp` | ValidateOTPEmail | none | Backoffice/BackofficeLogin.js (fragment) | live |
 | GET | `/backoffice/auth` | gap responder | BackofficeAuth | Backoffice/BackofficeAuth.js | stub |

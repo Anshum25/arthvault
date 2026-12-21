@@ -247,3 +247,11 @@
     width: calc(100% - 240px);
   }
 }
+
+/* Page content scrolls inside its own area, so long pages never run under the footer. */
+:root .app .swift-content-wrapper .swift-content-data-section {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--space-3, 16px);
+  box-sizing: border-box;
+}

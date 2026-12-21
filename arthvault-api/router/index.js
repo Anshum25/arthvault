@@ -191,6 +191,14 @@ live("get", "/getuserinfo", [UserAuth], Access, "getUserInfo");
 const Dashboard = load("../api/Dashboard/index");
 live("get", "/dashboard", [UserAuth], Dashboard, "summary");
 
+// Account pages (rebuilt): portfolio, orders, funds, mutual funds from ArthVault's own tables.
+const AccountPages = load("../api/Account/index");
+live("get", "/account/portfolio", [UserAuth], AccountPages, "portfolio");
+live("get", "/account/orders", [UserAuth], AccountPages, "orders");
+live("get", "/account/funds", [UserAuth], AccountPages, "funds");
+live("post", "/account/funds/request", [UserAuth], AccountPages, "requestFunds");
+live("get", "/account/mf", [UserAuth], AccountPages, "mutualFunds");
+
 // ---------------------------------------------------------------------------------------
 // Backoffice (dealer desk). Login endpoints are public; the rest use BackofficeAuth.
 // ---------------------------------------------------------------------------------------

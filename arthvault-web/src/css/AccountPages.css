@@ -1,0 +1,71 @@
+/* Rebuilt account pages (Portfolio, Orders, Funds, Mutual Funds). Builds on Dashboard.css (db-*)
+   and the theme tokens in global.css, so light and dark both work. */
+
+.ap-stack { display: flex; flex-direction: column; gap: 16px; }
+.ap-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ap-spacer { flex: 1; }
+
+/* Tabs */
+.ap-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--page-bg); border: 1px solid var(--border); width: fit-content; }
+.ap-tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ap-tab:hover { color: var(--text); }
+.ap-tab--active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.ap-tab__count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--border); color: var(--text); }
+.ap-tab--active .ap-tab__count { background: var(--primary); color: var(--on-primary); }
+
+/* Filters */
+.ap-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.ap-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.ap-input { box-sizing: border-box; height: 38px; font: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.ap-input:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: transparent; }
+.ap-input--wide { width: 240px; }
+.ap-link { border: 0; background: none; color: var(--primary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+.ap-link:disabled { color: var(--muted); cursor: default; }
+
+/* Badges */
+.ap-badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.ap-badge--ok { color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+.ap-badge--info { color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.ap-badge--bad { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.ap-badge--neutral { color: var(--muted); background: color-mix(in srgb, var(--muted) 14%, transparent); }
+.ap-side { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; }
+.ap-side--buy { color: var(--success); }
+.ap-side--sell { color: var(--danger); }
+
+/* Tables */
+.db-table tr.ap-clickable { cursor: pointer; }
+.db-table tr.ap-clickable:hover td { background: color-mix(in srgb, var(--primary) 5%, transparent); }
+.db-table tr.ap-detail td { background: var(--page-bg); }
+.db-table th.ap-sort { cursor: pointer; user-select: none; }
+.db-table th.ap-sort:hover { color: var(--text); }
+.ap-detail__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 20px; padding: 6px 2px; }
+.ap-detail__grid div { display: flex; flex-direction: column; gap: 2px; }
+.ap-detail__grid span:first-child { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.ap-totals { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; color: var(--muted); }
+.ap-totals strong { color: var(--text); font-weight: 700; margin-left: 6px; }
+
+/* Allocation bar */
+.ap-alloc { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--border); }
+.ap-alloc span { display: block; height: 100%; min-width: 2px; }
+.ap-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
+.ap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ap-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* Forms */
+.ap-form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+.ap-form .ap-input { width: 100%; box-sizing: border-box; }
+.ap-help { font-size: 12px; color: var(--muted); margin: 0; }
+.ap-btn-primary { border: 0; background: var(--primary); color: var(--on-primary); font: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+.ap-btn-primary:disabled { opacity: 0.55; cursor: default; }
+.ap-success { color: var(--success); font-size: 13px; margin: 0; }
+.ap-confirm { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--page-bg); display: flex; flex-direction: column; gap: 10px; }
+.ap-confirm p { margin: 0; font-size: 14px; }
+
+/* Two-column page body */
+.ap-split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .ap-split { grid-template-columns: 1fr; } }
+
+/* SIP cards */
+.ap-sips { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.ap-sip { border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); }
+.ap-sip__amount { font-size: 20px; font-weight: 700; }

@@ -4,33 +4,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import ServerRequest from "../../exports/ServerRequest";
 import "../../css/Dashboard.css";
+import { inr, qty, signed, tone, fmtDate } from "../../exports/Format";
 
-const inr = (n, digits = 2) =>
-  n === null || n === undefined
-    ? "—"
-    : `${Number(n) < 0 ? "-" : ""}₹${Math.abs(Number(n)).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-const qty = (n) => (n === null || n === undefined ? "—" : Number(n).toLocaleString("en-IN", { maximumFractionDigits: 4 }));
-const signed = (n, suffix = "") => (n === null || n === undefined ? "—" : `${n > 0 ? "+" : ""}${n.toFixed(2)}${suffix}`);
-const tone = (n) => (n > 0 ? "up" : n < 0 ? "down" : "");
-
-// Accepts "2026-12-18", "18-DEC-2026" or an ISO timestamp; shows an Indian-format date.
-function fmtDate(value, withTime = false) {
-  if (!value) return "—";
-  const s = String(value);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
-    const [y, m, d] = s.split("-").map(Number);
-    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  }
-  const t = new Date(s);
-  if (Number.isNaN(t.getTime())) return s;
-  return t.toLocaleString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
-    timeZone: "Asia/Kolkata",
-  });
-}
 
 const PHASE = {
   OPEN: { label: "Market open", cls: "db-pill--open" },

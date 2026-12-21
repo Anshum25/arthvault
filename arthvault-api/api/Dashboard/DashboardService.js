@@ -242,4 +242,4 @@ function createDashboardService({ query, now = () => new Date(), holidays = [] }
   return { summary, holdings, cash, activity, watchlist };
 }
 
-module.exports = { createDashboardService, RECENT_LIMIT };
+module.exports = { createDashboardService, RECENT_LIMIT, isoDay };

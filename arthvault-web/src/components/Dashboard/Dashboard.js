@@ -229,6 +229,7 @@ function ActivityCard({ activity }) {
                 <span className="db-sub">
                   {fmtDate(a.at, true)}
                   {a.detail ? ` · ${a.detail}` : ""}
+                  {a.price !== undefined && a.price !== null ? ` @ ${inr(a.price)}` : ""}
                 </span>
               </div>
               <div className="num">

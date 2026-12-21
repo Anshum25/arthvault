@@ -9,6 +9,7 @@ as the production schema.
 |------|----------|
 | `schema.sql` | 74 `CREATE TABLE IF NOT EXISTS` statements. Each has an `-- inferred from:` comment listing the source files. |
 | `seed.sql` | Reference rows whose key values appear literally in the code: 3 roles and 3 broker rows. Uses `INSERT IGNORE` and has an evidence comment per row. |
+| `seeds/demo-account.sql` | Development only: sample holdings, cash, stock and MF orders, fund requests and watchlist for the demo account `DEMO0001`. Re-runnable (replaces that account's rows); remove with `seeds/demo-account-remove.sql`. No closing prices on purpose (`nse_bhav_latest` is shared and shown as real NSE closes). |
 
 ## How to load
 

@@ -144,17 +144,24 @@ function createDashboardService({ query, now = () => new Date(), holidays = [] }
       section(async () =>
         (
           await query(
-            "SELECT Date, stockCode, stockName, Quantity, Side, orderType, limitPrice, trxnPrice, Status FROM order_book WHERE accountCode = ? ORDER BY Date DESC LIMIT ?",
+            "SELECT Date, stockCode, stockName, Quantity, Side, orderType, limitPrice, trxnPrice, grossValue, Status FROM order_book WHERE accountCode = ? ORDER BY Date DESC LIMIT ?",
             [accountCode, RECENT_LIMIT]
           )
-        ).map((r) => ({
-          kind: "STOCK_ORDER",
-          at: r.Date || null,
-          title: `${String(r.Side || "").toUpperCase() || "ORDER"} ${r.Quantity ?? ""} ${r.stockCode || r.stockName || ""}`.replace(/\s+/g, " ").trim(),
-          detail: r.orderType || null,
-          amount: num(r.trxnPrice) ?? num(r.limitPrice),
-          status: r.Status || null,
-        }))
+        ).map((r) => {
+          const quantity = num(r.Quantity);
+          // Executed price when filled, otherwise the limit price.
+          const price = num(r.trxnPrice) ?? num(r.limitPrice);
+          return {
+            kind: "STOCK_ORDER",
+            at: r.Date || null,
+            title: `${String(r.Side || "").toUpperCase() || "ORDER"} ${quantity ?? ""} ${r.stockCode || r.stockName || ""}`.replace(/\s+/g, " ").trim(),
+            detail: r.orderType || null,
+            price,
+            // Order value: the recorded gross value, else quantity x price.
+            amount: num(r.grossValue) ?? (quantity !== null && price !== null ? round2(quantity * price) : null),
+            status: r.Status || null,
+          };
+        })
       ),
       section(async () =>
         (

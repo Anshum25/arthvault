@@ -112,3 +112,17 @@ test("watchlist keeps order and marks symbols without a closing price", async ()
     { symbol: "TCS", close: 2900, closeDate: "2026-12-18" },
   ]);
 });
+
+test("activity titles show plain quantities, not stored decimals", async () => {
+  const db = fakeDb({ order_book: [{ Date: "2026-12-02T09:17:00.000Z", stockCode: "SBIN", Quantity: "60.0000", Side: "Buy", orderType: "LIMIT", trxnPrice: "795.10", Status: "Complete" }] });
+  const a = await createDashboardService({ query: db.query }).activity("ACC1");
+  assert.equal(a.stockOrders.data[0].title, "BUY 60 SBIN");
+  assert.equal(a.stockOrders.data[0].price, 795.1);
+  assert.equal(a.stockOrders.data[0].amount, 47706, "order value = qty x price when grossValue is missing");
+});
+
+test("stock order amount prefers the recorded gross value", async () => {
+  const db = fakeDb({ order_book: [{ Date: "2026-12-02", stockCode: "SBIN", Quantity: 60, Side: "Buy", trxnPrice: "795.10", grossValue: "47706.50", Status: "Complete" }] });
+  const a = await createDashboardService({ query: db.query }).activity("ACC1");
+  assert.equal(a.stockOrders.data[0].amount, 47706.5);
+});

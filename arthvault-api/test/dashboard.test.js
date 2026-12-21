@@ -126,3 +126,17 @@ test("stock order amount prefers the recorded gross value", async () => {
   const a = await createDashboardService({ query: db.query }).activity("ACC1");
   assert.equal(a.stockOrders.data[0].amount, 47706.5);
 });
+
+test("closing-price dates read as local midnight come back as the calendar day", async () => {
+  // As the driver returns it (local Date), and as ExecuteQuery passes it on (that Date as a UTC string).
+  for (const stamp of [new Date(2026, 11, 18), new Date(2026, 11, 18).toISOString()]) {
+    const db = fakeDb({
+      managed_holdings: [{ symbol: "TCS", quantity: 1, price: 2000 }],
+      nse_bhav_latest: [{ SYMBOL: "TCS", SERIES: "EQ", CLOSE: 2540, TIMESTAMP: stamp }],
+    });
+    const svc = createDashboardService({ query: db.query, now: () => NOW });
+    const h = await svc.holdings("ACC1");
+    assert.equal(h.items[0].closeDate, "2026-12-18", String(stamp));
+    assert.deepEqual(h.totals.priceDates, ["2026-12-18"]);
+  }
+});

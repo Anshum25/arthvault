@@ -18,6 +18,16 @@ const num = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 const round2 = (n) => (n === null ? null : Math.round(n * 100) / 100);
+// The driver reads a DATE column as local midnight, and ExecuteQuery then serialises that to a UTC
+// string (in IST, 18 Dec becomes "2026-12-17T18:30:00.000Z"). Return the local calendar day
+// (YYYY-MM-DD) so the date doesn't shift back a day.
+const pad2 = (n) => String(n).padStart(2, "0");
+const isoDay = (v) => {
+  if (!v) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(v))) return String(v);
+  const d = v instanceof Date ? v : new Date(String(v));
+  return Number.isNaN(d.getTime()) ? null : `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+};
 
 function createDashboardService({ query, now = () => new Date(), holidays = [] }) {
   async function section(load) {
@@ -44,7 +54,7 @@ function createDashboardService({ query, now = () => new Date(), holidays = [] }
       const key = String(r.SYMBOL).toUpperCase();
       const existing = map.get(key);
       if (!existing || PRICE_SERIES.indexOf(r.SERIES) < PRICE_SERIES.indexOf(existing.series)) {
-        map.set(key, { close, date: r.TIMESTAMP || null, series: r.SERIES });
+        map.set(key, { close, date: isoDay(r.TIMESTAMP), series: r.SERIES });
       }
     }
     return map;

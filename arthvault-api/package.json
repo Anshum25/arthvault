@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index",
     "dev": "nodemon index",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "import:bhavcopy": "node scripts/import-bhavcopy.js"
   },
   "keywords": [],
   "author": "",

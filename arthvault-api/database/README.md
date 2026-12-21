@@ -38,6 +38,29 @@ tables. If a table already exists with a different shape, it is left unchanged.
 The app connects using `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` and
 `DB_NAME` from `.env` (see `connection/index.js`).
 
+## NSE closing prices (`nse_bhav_latest`)
+
+The dashboard values holdings and the watchlist at NSE end-of-day closes from
+`nse_bhav_latest`. Load them from the NSE cash-market bhavcopy:
+
+```bash
+npm run import:bhavcopy -- --date 2026-12-18             # download that day from NSE's archive
+npm run import:bhavcopy -- ~/Downloads/BhavCopy_NSE_CM_0_0_0_20261218_F_0000.csv.zip
+npm run import:bhavcopy -- --date 2026-12-18 --dry-run   # parse and report only
+```
+
+- Accepts the current UDiFF file (`BhavCopy_NSE_CM_...csv.zip`) and the older
+  `cm18DEC2026bhav.csv` format, zipped or not.
+- The table holds **one trading day**. An import replaces every row in a single
+  transaction, so a failed import leaves the previous day in place.
+- It refuses a file older than the date already loaded (pass `--force` to
+  allow it), a file with fewer than 500 rows (`--min-rows N` changes this) and
+  a file whose rows have more than one trade date.
+- These are closing prices, not live quotes. NSE publishes the file after the
+  close (usually by about 6 pm IST), so run the import once per trading day.
+- If NSE refuses the automated download (403), download the file from
+  nseindia.com > All Reports > Equities > "CM - Bhavcopy" and pass its path.
+
 ## How the schema was inferred
 
 - **Tables and columns**: the union of every column the code reads or writes
